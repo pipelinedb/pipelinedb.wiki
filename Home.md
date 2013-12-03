@@ -1,1 +1,3 @@
-Welcome to the pipelinedb wiki!
+Continuous queries on large, volatile datasets.
+
+[[Brainstorm|Brainstorm]]
