@@ -4,10 +4,9 @@ Continuous queries on volatile datasets.
 
 ## Major components
 
-### Marshaller
+### Decoder
 
-The marshaller is responsible for decoding incoming events into a format that can be written directly to a stream. Events can be JSON, protobufs, byte-delimited tuples, or arbitrary byte arrays. Marshallers can also pull events in from any data source.
-
+The decoder is responsible for decoding incoming events into a format that can be written directly to a stream. Events can be JSON, protobufs, byte-delimited tuples, or arbitrary byte arrays.
 ### Streams
 
 Streams are just regular tables that are constantly having events appended to them. Queries can be run on streams and tables as if they were regular tables.
