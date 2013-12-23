@@ -1,6 +1,7 @@
 Continuous queries on volatile datasets.
 
 [[Brainstorm|Brainstorm]]
+[[Exploratory questions|Exploratory questions]]
 
 ## Major components
 
