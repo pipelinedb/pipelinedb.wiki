@@ -33,3 +33,5 @@ This is a collection of answers to some of the critical questions that have aris
 **What is a `TupleTableSlot`?**
 
 **What is a `HeapTuple`?**
+
+It's an in-memory representation of a row. A `HeapTuple` is a pointer to a `HeapTupleData`, which contains references to a tuple's header (column names) and raw data.
