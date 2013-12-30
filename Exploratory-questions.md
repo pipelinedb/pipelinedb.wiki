@@ -29,3 +29,7 @@ This is a collection of answers to some of the critical questions that have aris
 	    ServerLoop() at postmaster.c:1,466 0x638d3f	
 	    PostmasterMain() at postmaster.c:1,226 0x639991	
 	    main() at main.c:199 0x45f6e7	
+
+**What is a `TupleTableSlot`?**
+
+**What is a `HeapTuple`?**
