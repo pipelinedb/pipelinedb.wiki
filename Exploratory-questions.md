@@ -32,6 +32,8 @@ This is a collection of answers to some of the critical questions that have aris
 
 **What is a `TupleTableSlot`?**
 
+It's a container for a `HeapTuple` used by the executor. For a thorough description, see `src/include/executor/tuptable.h`.
+
 **What is a `HeapTuple`?**
 
 It's an in-memory representation of a row. A `HeapTuple` is a pointer to a `HeapTupleData`, which contains references to a tuple's header (column names) and raw data.
