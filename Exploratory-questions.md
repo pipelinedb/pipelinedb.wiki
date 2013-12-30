@@ -34,7 +34,7 @@ Each message is prefixed by a single byte, which specifies the message type. See
 
 **What is a `TupleTableSlot`?**
 
-It's a container for a `HeapTuple` used by the executor. For a thorough description, see `src/include/executor/tuptable.h`. Often, two pointers to `TupleTableSlots` will be passed to query execution functions (e.g. `ExecInsert(TupleTableSlot *slot, TupleTableSlot *planslot ...)`. In such cases, `slot` contains an input tuple such as a row being inserted, and `planslot` is a slot for a tuple returned by a node in the query plan. 
+It's a container for a `HeapTuple` used by the executor. For a thorough description, see `src/include/executor/tuptable.h`. Often, two pointers to `TupleTableSlots` will be passed to query execution functions (e.g. `ExecInsert(TupleTableSlot *slot, TupleTableSlot *planslot ...)`. In such cases, `slot` contains an input tuple such as a row being inserted, and `planslot` is a slot for a tuple returned by the node in the query plan that's being executed. 
 
 **What is a `HeapTuple`?**
 
