@@ -4,6 +4,8 @@ This is a collection of answers to some of the critical questions that have aris
 
 **Where is the Postgres server's main loop?**
 
+    PostgresMain() at postgres.c:4,432
+
 **How are tuples retrieved from raw bytes on disk?**
 
     	ReadBufferExtended() at bufmgr.c:227 0x6563b7	
