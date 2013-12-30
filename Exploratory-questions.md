@@ -2,6 +2,8 @@ This is a collection of answers to some of the critical questions that have aris
 
 **What is the wire protocol for communication between clients and the Postgres server?**
 
+Each message is prefixed by a single byte, which specifies the message type. See http://www.postgresql.org/docs/8.3/static/protocol-message-formats.html for descriptions of the various message types. See `src/interfaces/libpq/fe-exec.c` for some examples of how messages are constructed.
+
 **Where is the Postgres server's main loop?**
 
     PostgresMain() at postgres.c:4,432
