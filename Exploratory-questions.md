@@ -7,23 +7,23 @@ This is a collection of answers to some of the critical questions that have aris
 **How are tuples retrieved from raw bytes on disk?**
 
     	ReadBufferExtended() at bufmgr.c:227 0x6563b7	
-		heapgetpage() at heapam.c:236 0x47637a	
-		heapgettup_pagemode() at heapam.c:636 0x4768b5	
-		heap_getnext() at heapam.c:1,333 0x478546	
-		SeqNext() at nodeSeqscan.c:66 0x5a744b	
-		ExecScanFetch() at execScan.c:82 0x595af9	
-		ExecScanFetch() at execScan.c:108 0x595af9	
-		ExecScan() at execScan.c:132 0x595af9	
-		ExecSeqScan() at nodeSeqscan.c:113 0x5a749f	
-		ExecProcNode() at execProcnode.c:408 0x58e7c8	
-		ExecutePlan() at execMain.c:1,404 0x58c000	
-		standard_ExecutorRun() at execMain.c:306 0x58c000	
-		PortalRunSelect() at pquery.c:1,039 0x67b7b6	
-		PortalRun() at pquery.c:855 0x67cc30	
-		exec_simple_query() at postgres.c:1,145 0x679386	
-		PostgresMain() at postgres.c:4,432 0x679386	
-		BackendRun() at postmaster.c:3,805 0x638d3f	
-		BackendStartup() at postmaster.c:3,490 0x638d3f	
-		ServerLoop() at postmaster.c:1,466 0x638d3f	
-		PostmasterMain() at postmaster.c:1,226 0x639991	
-		main() at main.c:199 0x45f6e7	
+	    heapgetpage() at heapam.c:236 0x47637a	
+	    heapgettup_pagemode() at heapam.c:636 0x4768b5	
+	    heap_getnext() at heapam.c:1,333 0x478546	
+	    SeqNext() at nodeSeqscan.c:66 0x5a744b	
+	    ExecScanFetch() at execScan.c:82 0x595af9	
+	    ExecScanFetch() at execScan.c:108 0x595af9	
+	    ExecScan() at execScan.c:132 0x595af9	
+	    ExecSeqScan() at nodeSeqscan.c:113 0x5a749f	
+	    ExecProcNode() at execProcnode.c:408 0x58e7c8	
+	    ExecutePlan() at execMain.c:1,404 0x58c000	
+	    standard_ExecutorRun() at execMain.c:306 0x58c000	
+	    PortalRunSelect() at pquery.c:1,039 0x67b7b6	
+	    PortalRun() at pquery.c:855 0x67cc30	
+	    exec_simple_query() at postgres.c:1,145 0x679386	
+	    PostgresMain() at postgres.c:4,432 0x679386	
+	    BackendRun() at postmaster.c:3,805 0x638d3f	
+	    BackendStartup() at postmaster.c:3,490 0x638d3f	
+	    ServerLoop() at postmaster.c:1,466 0x638d3f	
+	    PostmasterMain() at postmaster.c:1,226 0x639991	
+	    main() at main.c:199 0x45f6e7	
