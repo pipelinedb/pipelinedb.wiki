@@ -10,6 +10,8 @@ Each message is prefixed by a single byte, which specifies the message type. See
 
 **How are tuples retrieved from raw bytes on disk?**
 
+Here's an example of a stack trace from a sequential scan being executed:
+
     	ReadBufferExtended() at bufmgr.c:227 0x6563b7	
 	    heapgetpage() at heapam.c:236 0x47637a	
 	    heapgettup_pagemode() at heapam.c:636 0x4768b5	
