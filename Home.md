@@ -6,6 +6,8 @@ Continuous queries on volatile datasets.
 
 [[Exploratory questions|Exploratory questions]]
 
+[[Continuous ACID|Continuous ACID]]
+
 ## Major components
 
 ### Decoder
