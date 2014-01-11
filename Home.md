@@ -2,6 +2,8 @@ Continuous queries on volatile datasets.
 
 [[Development flow|Development flow]]
 
+[[Development gotchas|Development gotchas]]
+
 [[Brainstorm|Brainstorm]]
 
 [[Exploratory questions|Exploratory questions]]
