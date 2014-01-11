@@ -1,0 +1,1 @@
+**when calling `heap_open`, `owner` is `NULL` in resowner.c:ResourceOwnerEnlargeRelationRefs, resulting in a segfault**
