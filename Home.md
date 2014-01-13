@@ -10,6 +10,8 @@ Continuous queries on volatile datasets.
 
 [[Continuous ACID|Continuous ACID]]
 
+[[Stream->query flow|Stream->query flow]]
+
 ## Major components
 
 ### Decoder
