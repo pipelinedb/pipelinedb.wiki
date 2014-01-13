@@ -1,5 +1,5 @@
 ### Activation/deactivation
 
-### Pulling from relevant streams
+### Reading from relevant streams
 
 ### Fast filtering
