@@ -6,6 +6,7 @@ It may be best to associate a bitmap with each tuple, where each position in the
 
 **2) A tuple not being processed by all queries before a crash**
 
+**3) How do we roll back the changes to the result of a continuous query if we need to?**
 
-**3) When do we "ack" an event? After it's successfully been processed by all queries? How do we signify an ack?**
+**4) When do we "ack" an event? After it's successfully been processed by all queries? How do we signify an ack?**
 
