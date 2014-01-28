@@ -19,3 +19,6 @@ Now, reinstall and run `initdb` again.
 
 `catversion.h:CATALOG_VERSION_NO` probably wasn't updated after a catalog change. If necessary, update it, rebuild (particularly `src/backend/catalog/postgres.bki`), reinstall, and run all necessary `initdb`s again.
 
+### After running a utility statement, the expected changes aren't seen on all nodes.
+
+The statement likely needs to be executed on all target nodes. See `utility.c:ExecUtilityStmtOnNodes`.
