@@ -10,7 +10,7 @@ The catalog BKI file probably wasn't properly generated after changing the catal
     Writing postgres.bki
     Writing schemapg.h
     Writing postgres.description
-    Writing postgres.shdescription```
+    Writing postgres.shdescription
 ```
 
 Now, reinstall and run `initdb` again.
