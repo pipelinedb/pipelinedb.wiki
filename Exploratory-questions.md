@@ -40,4 +40,4 @@ It's a container for a `HeapTuple` used by the executor. For a thorough descript
 
 **What is a `HeapTuple`?**
 
-It's an in-memory representation of a row. A `HeapTuple` is a pointer to a `HeapTupleData`, which contains references to a tuple's header (column names) and raw data.
+It's an in-memory representation of a row. A `HeapTuple` is a pointer to a `HeapTupleData`, which contains references to a tuple's header (column names) and raw data. Ultimately, it wraps an ordered array of bytes which describe the tuple's data.
