@@ -1,3 +1,7 @@
+#### Generally nondeterministic bugs that only happen for certain inputs to the same query
+
+Obviously, this could be anything, but often it's a `MemoryContext` issue. A `MemoryContext` may be getting deleted unexpectedly, causing `pfree` to ultimately get called on something that is still being accessed as if it's valid. This can obviously cause strange and unexpected behavior, so for these types of bugs this should be the first thing that is ruled out. 
+
 #### `owner` is `NULL` in resowner.c:ResourceOwnerEnlargeRelationRefs, resulting in a segfault
 
 This is usually the result of this function being called outside of a transaction.
