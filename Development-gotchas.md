@@ -1,3 +1,7 @@
+#### After adding/changing library function names (such as in libpq), the linker starts throwing "undefined reference to" errors
+
+Verify that the new function names are specified in the relevant exports.txt and exports.list files.
+
 #### Generally nondeterministic bugs that only happen for certain inputs to the same query
 
 Obviously, this could be anything, but often it's a `MemoryContext` issue. A `MemoryContext` may be getting deleted unexpectedly, causing `pfree` to ultimately get called on something that is still being accessed as if it's valid. This can obviously cause strange and unexpected behavior, so for these types of bugs this should be the first thing that is ruled out. 
