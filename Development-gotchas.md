@@ -21,7 +21,7 @@ The catalog BKI file probably wasn't properly generated after changing the catal
     Writing postgres.shdescription
 ```
 
-Now, reinstall and run `initdb` again.
+Now, `make uninstall`, `make`, `make install` and run `initdb` again.
 
 #### `relcache.c:RelationCacheInitializePhase3` segfaults after adding a system catalog to `syscache.c:cacheinfo`
 
