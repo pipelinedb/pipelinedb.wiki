@@ -4,6 +4,8 @@ Continuous queries on volatile datasets.
 
 [[Development gotchas|Development gotchas]]
 
+[[Altering syntax|Altering syntax]]
+
 [[Brainstorm|Brainstorm]]
 
 [[Exploratory questions|Exploratory questions]]
