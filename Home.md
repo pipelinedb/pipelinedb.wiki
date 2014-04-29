@@ -6,6 +6,8 @@ Continuous queries on volatile datasets.
 
 [[Altering syntax|Altering syntax]]
 
+[[Adding catalog tables|Adding catalog tables]]
+
 [[Brainstorm|Brainstorm]]
 
 [[Exploratory questions|Exploratory questions]]
