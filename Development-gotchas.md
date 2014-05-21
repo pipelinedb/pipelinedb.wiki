@@ -1,3 +1,7 @@
+#### HTAB entries inserted with a given key are not returned when retrieving with the same exact key.
+
+Ensure that the first field of the entry struct you're using has the hash key as its **first** field. `dynhash.c` copies the key into the first `key_size` bytes of the struct it creates upon insertion, and will compare any following lookup keys to the first `key_size` bytes of any potential matching entries. If the hash key is not the first field, any assignments that are made to the first field will overwrite whatever `dynhash.c` copied into the field that it thought was the key, and thus no entries will be returned for the original insertion key.
+
 #### After adding/changing library function names (such as in libpq), the linker starts throwing "undefined reference to" errors
 
 Verify that the new function names are specified in the relevant exports.txt and exports.list files.
