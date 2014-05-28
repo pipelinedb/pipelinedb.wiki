@@ -1,4 +1,4 @@
-### `set->freelist[fidx]` contains in `aset.c:AllocSetAlloc` contains a garbage pointer, resulting in a segfault.
+### `set->freelist[fidx]` in `aset.c:AllocSetAlloc` contains a garbage pointer, resulting in a segfault.
 
 This is usually the result of a memory leak. Verify that everything is being pfree'd properly.
 
