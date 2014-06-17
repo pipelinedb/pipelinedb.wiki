@@ -31,7 +31,7 @@ The catalog BKI file probably wasn't properly generated after changing the catal
 
 Now, `make uninstall`, `make`, `make install` and run `initdb` again.
 
-Also, if you added any indexes, verify that the order of the values of the `syscache.h:SysCacheIdentifier` enum maps correctly to the order of entries in `syscache.c:cacheinfo`. They should be perfectly parallel.
+Also, if you added any indexes, verify that the order of the values of the `syscache.h:SysCacheIdentifier` enum maps correctly to the order of entries in `syscache.c:cacheinfo`. They should be parallel.
 
 #### `relcache.c:RelationCacheInitializePhase3` segfaults after adding a system catalog to `syscache.c:cacheinfo`
 
