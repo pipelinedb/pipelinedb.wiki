@@ -31,6 +31,8 @@ The catalog BKI file probably wasn't properly generated after changing the catal
 
 Now, `make uninstall`, `make`, `make install` and run `initdb` again.
 
+Also, if you added any indexes, verify that the order of the values of the `syscache.h:SysCacheIdentifier` enum maps correctly to the order of entries in `syscache.c:cacheinfo`. They should be perfectly parallel.
+
 #### `relcache.c:RelationCacheInitializePhase3` segfaults after adding a system catalog to `syscache.c:cacheinfo`
 
 `catversion.h:CATALOG_VERSION_NO` probably wasn't updated after a catalog change. If necessary, update it, rebuild (particularly `src/backend/catalog/postgres.bki`), reinstall, and run all necessary `initdb`s again.
