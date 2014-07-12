@@ -9,7 +9,3 @@ Continuous queries on volatile datasets.
 [[Brainstorm|Brainstorm]]
 
 [[Exploratory questions|Exploratory questions]]
-
-[[Stream-to-query flow|Stream-to-query flow]]
-
-[[Query-to-result flow|Query-to-result flow]]
