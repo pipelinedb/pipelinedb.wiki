@@ -1,10 +1,15 @@
 [Overview](#overview)
 
 [Event ingestion pipeline](#ingestion)
+* [Encodings](#encodings)
+* [Decoders](#decoders)
+* [Stream buffer](#stream buffer)
 
 [Continuous views](#continuous views)
 
 [Query flow](#query flow)
+* [StreamScan](#streamscan)
+* [Merge requests](#merge requests)
 
 <a name="overview"/>
 ### Overview
@@ -35,6 +40,8 @@
 
 <a name="streamscan"/>
 #### StreamScan
+
+<a name="merge requests"/>
 #### Merge requests
 
 ***
