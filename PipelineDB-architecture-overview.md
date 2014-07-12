@@ -36,6 +36,9 @@ PipelineDB is designed to excel at queries that reduce the cardinality of stream
 
 <a name="not designed" />
 #### What PipelineDB is **not** designed for
+
+Given that CQs must be known a priori, PipelineDB is not an ad-hoc database. While the _output_ of CQs may be explored in an ad-hoc fashion, all of the data that has ever passed through PipelineDB may not be because datapoints are ideally discarded when they're no longer needed by any CQs. Additionally, PipelineDB is not meant to solve all streaming data problems. If computations which cannot be expressed in SQL are needed, PipelineDB probably isn't the right tool for the job. Examples of such computations are complex online learning, collaborative filtering, graph analysis, etc.
+
 ***
 
 <a name="ingestion"/>
