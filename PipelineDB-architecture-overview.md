@@ -30,12 +30,12 @@ Each node in a PipelineDB cluster has three fundamental types of processes runni
 * **Continuous queries** (CQ) - perpetually running queries whose results are typically materialized incrementally in an underlying table (we call these materialization tables [continuous views](#continuous views))
 
 <a name="designed for" />
-#### What PipelineDB is designed for
+##### What PipelineDB is designed for
 
 PipelineDB is designed to excel at queries that reduce the cardinality of streaming datasets. For example: summarizing granular, high-volume log data; performing computations across sliding time windows; text search filtering; geospatial analysis, etc. By reducing the cardinality of its input streams, PipelineDB can eliminate the amount of information that needs to be persisted to disk because only the output of continuous queries are stored. Much of the data that is passed through PipelineDB can thus be thought of as "virtual data".
 
 <a name="not designed" />
-#### What PipelineDB is **not** designed for
+##### What PipelineDB is **not** designed for
 
 Given that CQs must be known a priori, PipelineDB is not an ad-hoc database. While the _output_ of CQs may be explored in an ad-hoc fashion, all of the data that has ever passed through PipelineDB may not be because datapoints are ideally discarded when they're no longer needed by any CQs. Additionally, if computations which cannot be expressed in SQL are needed, PipelineDB probably isn't the right tool for the job. Examples of such computations are complex online learning, collaborative filtering, graph analysis, etc.
 
@@ -47,18 +47,18 @@ Given that CQs must be known a priori, PipelineDB is not an ad-hoc database. Whi
 The first phase of PipelineDB's query path is event ingestion. An event can be thought of simply as an arbitrary array of bytes. Loglines, JSON payloads, protocol buffers, INSERT statements, and replication log data are all examples of events. Furthermore, because of PipelineDB's extremely flexible decoder interface virtually any format of data can easily be ingested by writing simple decoders. If the events in a given stream can be transformed into datapoints that resemble table rows, they can ultimately be streamed as input into continuous queries. This is one of the most powerful ideas underlying PipelineDB.
 
 <a name="proxying" />
-#### Proxying
+##### Proxying
 
 To send an event to PipelineDB, a client connects to a coordinator process and sends it the event data over TCP/IP. The client also specifies the decoder that should be used to transform the event into a row on the server. However, the coordinator doesn't actually do any decoding. Instead, it proxies the raw events out to the available datanodes for load balancing. See [[postgres.c:exec_proxy_events|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1675]] for the high-level proxy logic, and [[stream.c:SendEvents|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/events/stream.c#L146]] for how the events are distributed and sent to the datanodes.
 
 <a name="encodings"/>
-#### Encodings
+##### Encodings
 
 <a name="decoders"/>
-#### Decoders
+##### Decoders
 
 <a name="stream buffer"/>
-#### Stream buffer
+##### Stream buffer
 
 ***
 
@@ -68,10 +68,10 @@ To send an event to PipelineDB, a client connects to a coordinator process and s
 Once streamed in, then query flow
 
 <a name="streamscan"/>
-#### StreamScan
+##### StreamScan
 
 <a name="merge requests"/>
-#### Merge requests
+##### Merge requests
 
 ***
 
@@ -81,9 +81,9 @@ Once streamed in, then query flow
 Once query result computed, read them
 
 <a name="materialization"/>
-#### Materialization
+##### Materialization
 
 <a name="push"/>
-#### Push
+##### Push
 
 ***
