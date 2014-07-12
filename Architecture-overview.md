@@ -1,8 +1,8 @@
-[Overview](#overview)
+[Overview](#overview x)
 [Event ingestion pipeline](#ingestion)
 [Continuous views](#continuous views)
 
-<a name="overview"/>
+<a name="overview x"/>
 ### Overview
 
 ***
