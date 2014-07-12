@@ -27,7 +27,7 @@ Each node in a PipelineDB cluster has three fundamental types of processes runni
 
 * **Coordinators** - handle client requests and are the only process that a client communicates directly with
 * **Datanodes** - handle event ingestion and all interaction with the underlying relational database
-* **Continuous queries** (CQ) - perpetually running queries whose results are typically materialized incrementally in an underlying table (we call these materialization tables "continuous views")
+* **Continuous queries** (CQ) - perpetually running queries whose results are typically materialized incrementally in an underlying table (we call these materialization tables [continuous views](#continuous views))
 
 <a name="designed for" />
 #### What PipelineDB is designed for
