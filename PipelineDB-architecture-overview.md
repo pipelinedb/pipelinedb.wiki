@@ -44,6 +44,8 @@ Given that CQs must be known a priori, PipelineDB is not an ad-hoc database. Whi
 <a name="ingestion"/>
 ### Event ingestion pipeline
 
+The first phase of PipelineDB's query path is event ingestion. An event can be thought of simply as an arbitrary array of bytes. Loglines, JSON payloads, protocol buffers, INSERT statements, and replication log data are all examples of events. Furthermore, because of PipelineDB's extremely flexible decoder interface, virtually any format of data can easily be ingested by writing simple decoders. If the events in a given stream can be transformed into datapoints that resemble table rows, they can ultimately be streamed as input into continuous queries. This is one of the most powerful ideas underlying PipelineDB.
+
 <a name="proxying" />
 #### Proxying
 
@@ -61,6 +63,8 @@ Given that CQs must be known a priori, PipelineDB is not an ad-hoc database. Whi
 <a name="query flow"/>
 ### Query flow
 
+Once streamed in, then query flow
+
 <a name="streamscan"/>
 #### StreamScan
 
@@ -71,6 +75,8 @@ Given that CQs must be known a priori, PipelineDB is not an ad-hoc database. Whi
 
 <a name="continuous views"/>
 ### Continuous views
+
+Once query result computed, read them
 
 <a name="materialization"/>
 #### Materialization
