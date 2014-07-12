@@ -1,4 +1,6 @@
 **[Overview](#overview)**
+* [What PipelineDB is desgined for](#designed for)
+* [What PipelineDB is **not** designed for](#not designed)
 
 **[Event ingestion pipeline](#ingestion)**
 * [Proxying](#proxying)
@@ -16,7 +18,11 @@
 
 <a name="overview"/>
 ### Overview
+<a name="proxying" />
+#### What PipelineDB is designed for
 
+<a name="proxying" />
+#### What PipelineDB is **not** designed for
 ***
 
 <a name="ingestion"/>
