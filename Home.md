@@ -1,5 +1,7 @@
 Continuous queries on volatile datasets.
 
+[[Architecture overview|Architecture overview]]
+
 [[Development flow|Development flow]]
 
 [[Development gotchas|Development gotchas]]
