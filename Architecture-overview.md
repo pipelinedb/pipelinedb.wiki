@@ -31,14 +31,6 @@
 
 ***
 
-<a name="continuous views"/>
-### Continuous views
-
-<a name="materialization"/>
-#### Materialization
-
-***
-
 <a name="query flow"/>
 ### Query flow
 
@@ -47,5 +39,13 @@
 
 <a name="merge requests"/>
 #### Merge requests
+
+***
+
+<a name="continuous views"/>
+### Continuous views
+
+<a name="materialization"/>
+#### Materialization
 
 ***
