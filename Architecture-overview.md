@@ -6,6 +6,7 @@
 * [Stream buffer](#stream buffer)
 
 **[Continuous views](#continuous views)**
+* [Materialization](#materialization)
 
 **[Query flow](#query flow)**
 * [StreamScan](#streamscan)
@@ -32,6 +33,9 @@
 
 <a name="continuous views"/>
 ### Continuous views
+
+<a name="materialization"/>
+#### Materialization
 
 ***
 
