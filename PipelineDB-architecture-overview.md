@@ -23,6 +23,12 @@ PipelineDB was conceived out a dissatisfaction with the technology currently ava
 
 PipelineDB unifies **ingestion**, **computation**, and **storage** in a simple and elegant way. Using [[Postgres-XC|http://postgres-xc.sourceforge.net/docs/1_0/intro-whatis.html]] as a foundation, it leverages a fully distributed, shared-nothing relational database to store state as well as the output of continuous queries. PipelineDB's continuous query engine is implemented natively within the Postgres-XC codebase itself and as a result takes advantage of all of PostgreSQL's internals, which are very robust and mature. Using such a mature and ubiquitous database as a foundation (rather than something newer and flashier) is a reflection of PipelineDB's fundamental design principles: **simplicity** and **pragmatism**.
 
+Each node in a PipelineDB cluster has three fundamental types of processes running:
+
+* **Coordinators** - handle client requests and are the only process that a client communicates directly with
+* **Datanodes** - handle event ingestion and all interaction with the underlying relational database
+* **Continuous queries** (CQ) - a perpetually running query whose result is typically continuously materialized in an underlying table (we call these materialization tables "continuous views")
+
 <a name="designed for" />
 #### What PipelineDB is designed for
 
