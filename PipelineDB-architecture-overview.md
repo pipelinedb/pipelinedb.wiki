@@ -18,10 +18,10 @@
 
 <a name="overview"/>
 ### Overview
-<a name="proxying" />
+<a name="designed for" />
 #### What PipelineDB is designed for
 
-<a name="proxying" />
+<a name="not designed" />
 #### What PipelineDB is **not** designed for
 ***
 
