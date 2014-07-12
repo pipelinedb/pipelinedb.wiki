@@ -1,77 +1,35 @@
-<a name="headers"/>
-# Some header
+[Overview](#overview)
+[Event ingestion pipeline](#ingestion)
+[Continuous views](#continuous views)
 
-x
+<a name="overview"/>
+### Overview
 
-x
+***
 
-x
+<a name="ingestion"/>
+### Event ingestion pipeline
 
-x
+<a name="encodings"/>
+#### Encodings
 
-x
+<a name="decoders"/>
+#### Decoders
 
-x
+<a name="stream buffer"/>
+#### Stream buffer
 
+***
 
-x
+<a name="continuous views"/>
+### Continuous views
 
-x
+***
 
-x
+<a name="query flow"/>
+### Query flow
 
-x
+<a name="streamscan"/>
+#### StreamScan
+#### Merge requests
 
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x
-
-x [Link](#headers)
