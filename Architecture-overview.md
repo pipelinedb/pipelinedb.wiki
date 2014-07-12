@@ -1,8 +1,12 @@
-[Overview](#overview x)
+[Overview](#overview)
+
 [Event ingestion pipeline](#ingestion)
+
 [Continuous views](#continuous views)
 
-<a name="overview x"/>
+[Query flow](#query flow)
+
+<a name="overview"/>
 ### Overview
 
 ***
