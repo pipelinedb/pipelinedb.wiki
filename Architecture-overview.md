@@ -1,13 +1,13 @@
-[Overview](#overview)
+**[Overview](#overview)**
 
-[Event ingestion pipeline](#ingestion)
+**[Event ingestion pipeline](#ingestion)**
 * [Encodings](#encodings)
 * [Decoders](#decoders)
 * [Stream buffer](#stream buffer)
 
-[Continuous views](#continuous views)
+**[Continuous views](#continuous views)**
 
-[Query flow](#query flow)
+**[Query flow](#query flow)**
 * [StreamScan](#streamscan)
 * [Merge requests](#merge requests)
 
