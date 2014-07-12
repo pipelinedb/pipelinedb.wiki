@@ -22,7 +22,7 @@
 <a name="ingestion"/>
 ### Event ingestion pipeline
 
-<a name="proxying />
+<a name="proxying" />
 #### Proxying
 
 <a name="encodings"/>
