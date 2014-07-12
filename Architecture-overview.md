@@ -5,12 +5,12 @@
 * [Decoders](#decoders)
 * [Stream buffer](#stream buffer)
 
-**[Continuous views](#continuous views)**
-* [Materialization](#materialization)
-
 **[Query flow](#query flow)**
 * [StreamScan](#streamscan)
 * [Merge requests](#merge requests)
+
+**[Continuous views](#continuous views)**
+* [Materialization](#materialization)
 
 <a name="overview"/>
 ### Overview
