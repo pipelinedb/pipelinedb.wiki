@@ -1,6 +1,7 @@
 **[Overview](#overview)**
 
 **[Event ingestion pipeline](#ingestion)**
+* [Proxying](#proxying)
 * [Encodings](#encodings)
 * [Decoders](#decoders)
 * [Stream buffer](#stream buffer)
@@ -20,6 +21,9 @@
 
 <a name="ingestion"/>
 ### Event ingestion pipeline
+
+<a name="proxying />
+#### Proxying
 
 <a name="encodings"/>
 #### Encodings
