@@ -32,6 +32,8 @@ Each node in a PipelineDB cluster has three fundamental types of processes runni
 <a name="designed for" />
 #### What PipelineDB is designed for
 
+PipelineDB is designed to excel at queries that reduce the cardinality of the streaming input dataset. For example: summarizing granular, high-volume log data; performing computations across sliding time windows; 
+
 <a name="not designed" />
 #### What PipelineDB is **not** designed for
 ***
