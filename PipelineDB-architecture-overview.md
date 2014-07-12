@@ -18,6 +18,10 @@
 
 <a name="overview"/>
 ### Overview
+
+PipelineDB was conceived out a dissatisfaction with the technology currently available to build and operate realtime, streaming data pipelines. As an example, a common architecture used for streaming pipelines is Kafka feeding into Storm, which in turn writes the results of its continuous computations out to a persistent store such as HBase or Cassandra. These types of setups involve deploying and operating multiple complex data processing systems, usually across a relatively large amount of hardware. Additionally, a lot of custom application code is typically required to glue all of these systems together. PipelineDB is an evolution of this first generation of stream-processing architectures.
+
+
 <a name="designed for" />
 #### What PipelineDB is designed for
 
