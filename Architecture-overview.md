@@ -1,3 +1,4 @@
+<a name="headers"/>
 # Some header
 
 x
@@ -73,4 +74,4 @@ x
 
 x
 
-x [Link](#some header)
+x [Link](#headers)
