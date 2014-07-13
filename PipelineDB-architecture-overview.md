@@ -33,7 +33,7 @@ Each node in a PipelineDB cluster has three fundamental types of processes runni
 <a name="designed for" />
 ##### What PipelineDB is designed for
 
-PipelineDB is designed to excel at queries that reduce the cardinality of streaming datasets. For example: summarizing granular, high-volume log data; performing computations across sliding time windows; text search filtering; geospatial analysis, etc. By reducing the cardinality of its input streams, PipelineDB can eliminate the amount of information that needs to be persisted to disk because only the output of continuous queries are stored. Much of the data that is passed through PipelineDB can thus be thought of as "virtual data".
+PipelineDB is designed to excel at queries that reduce the cardinality of streaming datasets. For example: summarizing granular, high-volume log data; performing computations across sliding time windows; text search filtering; geospatial analysis, etc. By reducing the cardinality of its input streams, PipelineDB can eliminate the amount of information that needs to be persisted to disk because only the output of continuous queries is stored. Much of the data that is passed through PipelineDB can thus be thought of as "virtual data".
 
 <a name="not designed" />
 ##### What PipelineDB is **not** designed for
