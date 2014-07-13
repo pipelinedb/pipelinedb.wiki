@@ -67,7 +67,7 @@ CREATE DECODER upper_decoder(v bytea) RETURNS RECORD AS $$
 $$ LANGUAGE plpgsql;
 ```
 
-A client could then pass the name of this decoder along with the raw events it's sending, and `upper_decoder` would be used to interpret these events before they are passed into any continuous queries.
+A client could then pass the name of this decoder along with the raw events it's sending, and `upper_decoder` would be used to interpret these events before they are passed into any continuous queries. Types must also be applied to the decoded events' fields before they can be read by any CQs. Types can be determined if the client sent an encoding rather than simply a decoder; or, via [type inference](#type inference) based on the CQ's definition. 
 
 <a name="encodings"/>
 ##### Encodings
