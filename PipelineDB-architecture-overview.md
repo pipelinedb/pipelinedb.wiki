@@ -13,6 +13,7 @@
 * [Merge requests](#merge requests)
 
 **[Continuous views](#continuous views)**
+* [Type inference](#type inference)
 * [Materialization](#materialization)
 * [Push](#push)
 
@@ -93,6 +94,9 @@ Once streamed in, then query flow
 ### Continuous views
 
 Once query result computed, read them
+
+<a name="type inference"/>
+##### Type inference
 
 <a name="materialization"/>
 ##### Materialization
