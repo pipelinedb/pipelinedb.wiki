@@ -4,8 +4,8 @@
 
 **[Event ingestion pipeline](#ingestion)**
 * [Proxying](#proxying)
-* [Encodings](#encodings)
 * [Decoders](#decoders)
+* [Encodings](#encodings)
 * [Stream buffer](#stream buffer)
 
 **[Query flow](#query flow)**
@@ -53,11 +53,11 @@ To send an event to PipelineDB, a client connects to a coordinator process and s
 
 [[emit.c|https://github.com/pipelinedb/pipelinedb/blob/master/pipeline/emit/emit.c]] is an example of a simple event emission client.
 
-<a name="encodings"/>
-##### Encodings
-
 <a name="decoders"/>
 ##### Decoders
+
+<a name="encodings"/>
+##### Encodings
 
 <a name="stream buffer"/>
 ##### Stream buffer
