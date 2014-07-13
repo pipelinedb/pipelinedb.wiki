@@ -72,6 +72,15 @@ A client could then pass the name of this decoder along with the raw events it's
 <a name="encodings"/>
 ##### Encodings
 
+```
+CREATE ENCODING page_view
+(
+    ts TIMESTAMP WITHOUT TIME ZONE,
+    cookie VARCHAR(32),
+    url TEXT
+) DECODED BY json_in;
+```
+
 <a name="stream buffer"/>
 ##### Stream buffer
 
