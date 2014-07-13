@@ -66,7 +66,7 @@ CREATE DECODER upper_decoder(v bytea) RETURNS RECORD AS $$
 $$ LANGUAGE plpgsql;
 ```
 
-A client could then pass the name of this decoder along with the raw events it's sending, and `upper_decoder` would be used to interpret these events before being passed into any continuous queries.
+A client could then pass the name of this decoder along with the raw events it's sending, and `upper_decoder` would be used to interpret these events before they are passed into any continuous queries.
 
 <a name="encodings"/>
 ##### Encodings
