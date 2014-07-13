@@ -90,6 +90,10 @@ Events sent with the `page_view` encoding will be decoded by the JSON decoder, a
 <a name="stream buffer"/>
 ##### Stream buffer
 
+Once raw events have been decoded and typed, they are ready to be consumed by all of the CQs that are interested in them. After being fully decoded, events are appended to the stream buffer, whose implementation can be found in [[streambuf.c|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/events/streambuf.c#L295]]. The stream buffer is essentially a ring buffer of fixed size in bytes, whose entries can be of variable size.
+
+Since many CQs may want to read the same event, the stream buffer lives in shared memory. 
+
 ***
 
 <a name="query flow"/>
