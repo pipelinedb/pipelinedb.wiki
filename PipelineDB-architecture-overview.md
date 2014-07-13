@@ -56,15 +56,17 @@ To send an event to PipelineDB, a client connects to a coordinator process and s
 <a name="decoders"/>
 ##### Decoders
 
-A decoder is simply a function whose first argument is a `bytea`, which returns one or more rows. Decoders use the procedural language API, so they can be written in any language that it supports. 
+A decoder is simply a function whose first argument is a `bytea`, which returns one or more rows. Decoders use the procedural language API, so they can be written in any language that it supports. Consider a trivial decoder written in SQL that takes an event, encodes it as a string, and upper cases it: 
 
 ```
-CREATE FUNCTION upper_decoder(v bytea) RETURNS RECORD AS $$
+CREATE DECODER upper_decoder(v bytea) RETURNS RECORD AS $$
 	BEGIN
 		RETURN row(upper(encode(v, 'escape')));
 	END;
 $$ LANGUAGE plpgsql;
 ```
+
+A client could then pass the name of this decoder along with the raw events it's sending, and `upper_decoder` would be used to interpret these events before being passed into any continuous queries.
 
 <a name="encodings"/>
 ##### Encodings
