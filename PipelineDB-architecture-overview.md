@@ -56,7 +56,7 @@ To send an event to PipelineDB, a client connects to a coordinator process and s
 <a name="decoders"/>
 ##### Decoders
 
-A decoder is simply a function whose first argument is a `bytea`, which returns one or more rows. Decoders use the procedural language API, so they can be written in any language that it supports. Consider a trivial decoder written in SQL that takes an event, encodes it as a string, and upper cases it: 
+A decoder is simply a function whose first argument is a `bytea`, which returns one or more rows. Decoders use the [[procedural language API|http://www.postgresql.org/docs/9.3/static/xplang.html]], so they can be written in any language that it supports. Consider a trivial decoder written in SQL that takes an event, encodes it as a string, and upper cases it: 
 
 ```
 CREATE DECODER upper_decoder(v bytea) RETURNS RECORD AS $$
