@@ -72,6 +72,8 @@ A client could then pass the name of this decoder along with the raw events it's
 <a name="encodings"/>
 ##### Encodings
 
+An encoding associates strong types with the attributes of a decoded event. Encodings can optionally include a `DECODED BY` clause, in which case the client need only send the encoding name and the appropriate decoder will be used to interpret the event before applying the given types. If no `DECODED BY` clause is included, the client must also specify which decoder to use. As an example:
+
 ```
 CREATE ENCODING page_view
 (
@@ -80,6 +82,8 @@ CREATE ENCODING page_view
     url TEXT
 ) DECODED BY json_in;
 ```
+
+Events sent with the `page_view` encoding will be decoded by the JSON decoder, and the appropriate types will be applied based on the mapping between the JSON payload's field names and the encoding's attribute names.
 
 <a name="stream buffer"/>
 ##### Stream buffer
