@@ -92,7 +92,9 @@ Events sent with the `page_view` encoding will be decoded by the JSON decoder, a
 
 Once raw events have been decoded and typed, they are ready to be consumed by all of the CQs that are interested in them. After being fully decoded, events are appended to the stream buffer, whose implementation can be found in [[streambuf.c|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/events/streambuf.c#L295]]. The stream buffer is essentially a ring buffer of fixed size in bytes, whose entries can be of variable size.
 
-Since many CQs may want to read the same event, the stream buffer lives in shared memory. 
+Since many CQs may want to read the same event, the stream buffer lives in shared memory. All processes on a given PipelineDB node share the same stream buffer. This is why the stream buffer must be of fixed size--shared memory can never be freed.
+
+When the buffer becomes full, the next incoming event must evict an event that was appended before it. However, an event cannot be evicted unless it has been read by all of its associated CQs. A bitmap is thus attached to each event in the stream buffer. Each CQ maps to precisely one position in the bitmap, and each position in the bitmap is set to 1 when the event is appended to the buffer. When a given CQ reads an event, it sets its associated bit to 0 (see [[streambuf.c:NextStreamEvent|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/events/streambuf.c#L295]]). Thus the event can only be evicted once all of its bitmap's bits are set to 0.  
 
 ***
 
