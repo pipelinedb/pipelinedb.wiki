@@ -57,7 +57,7 @@ To send an event to PipelineDB, a client connects to a coordinator process and s
 <a name="decoders"/>
 ##### Decoders
 
-A decoder is simply a function whose first argument is a `bytea`, which returns one or more rows. Decoders use PostgreSQL's [[procedural language API|http://www.postgresql.org/docs/9.3/static/xplang.html]], so they can be written in any language that it supports. Consider a trivial decoder written in SQL that takes an event, encodes it as a string, and upper cases it: 
+A decoder is simply a function whose first argument is a `bytea`, which returns one or more rows. Decoders use PostgreSQL's [[procedural language API|http://www.postgresql.org/docs/9.3/static/xplang.html]], so they can be written in any language that it supports. Consider a trivial decoder written in SQL that takes an event, encodes it as a string, upper cases it, and wraps it in a row: 
 
 ```
 CREATE DECODER upper_decoder(v bytea) RETURNS RECORD AS $$
@@ -67,7 +67,9 @@ CREATE DECODER upper_decoder(v bytea) RETURNS RECORD AS $$
 $$ LANGUAGE plpgsql;
 ```
 
-A client could then pass the name of this decoder along with the raw events it's sending, and `upper_decoder` would be used to interpret these events before they are passed into any continuous queries. Types must also be applied to the decoded events' fields before they can be read by any CQs. Types can be determined if the client specified a full encoding (rather than simply a decoder); or, via [type inference](#type inference) based on the CQ's definition statement. 
+A client could then pass the name of this decoder along with the raw events it's sending, and `upper_decoder` would be used to interpret these events before they are passed into any continuous queries. 
+
+Types must also be applied to the decoded events' fields before they can be read by any CQs. Types can be determined if the client specified a full encoding (rather than simply a decoder); or, via [type inference](#type inference) based on the CQ's definition statement. 
 
 <a name="encodings"/>
 ##### Encodings
