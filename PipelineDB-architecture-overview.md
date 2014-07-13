@@ -49,7 +49,7 @@ The first phase of PipelineDB's query path is event ingestion. An event can be t
 <a name="proxying" />
 ##### Proxying
 
-To send an event to PipelineDB, a client connects to a coordinator process and sends it the event data over TCP/IP. The client also specifies the decoder that should be used to transform the event into a row on the server. However, the coordinator doesn't actually do any decoding. Instead, it proxies the raw events out to the available datanodes for load balancing. See [[postgres.c:exec_proxy_events|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1675]] for the high-level proxy logic, and [[stream.c:SendEvents|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/events/stream.c#L146]] for how the events are distributed and sent to the datanodes.
+To send an event to PipelineDB, a client connects to a coordinator process and sends it the event data over TCP/IP. The client also specifies the decoder that should be used to transform the event into a row on the server. [[emit.c|https://github.com/pipelinedb/pipelinedb/blob/master/pipeline/emit/emit.c]] is an example of a simple client. However, the coordinator doesn't actually do any decoding. Instead, it proxies the raw events out to the available datanodes for load balancing. See [[postgres.c:exec_proxy_events|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1675]] for the high-level proxy logic, and [[stream.c:SendEvents|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/events/stream.c#L146]] for how the events are distributed and sent to the datanodes.
 
 <a name="encodings"/>
 ##### Encodings
