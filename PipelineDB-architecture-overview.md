@@ -106,12 +106,12 @@ PipelineDB's continuous query engine works by repeatedly executing a query plan 
 <a name="streamscan"/>
 ##### StreamScan
 
-A continuous query plan that reads from one or more streams will have a [[StreamScan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/executor/nodeStreamscan.c]] node as one of its leaves. The simplest way to conceptualize a StreamScan node is as a sequential table scan performed on an infinite table. A StreamScan opens a reader into the StreamBuffer that will only see events which are relevant to the StreamScan's continuous query plan. As the StreamScan successfully reads batches of events from the StreamBuffer, it marks them as read by its continuous query and passes them to the parent node in the query plan.
+A continuous query plan that reads from one or more streams will have a [[StreamScan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/executor/nodeStreamscan.c]] node as one of its leaves. The simplest way to conceptualize a StreamScan node is as a sequential table scan performed on an infinite table. A StreamScan opens a reader into the stream buffer that will only see events which are relevant to the StreamScan's continuous query plan. As the StreamScan successfully reads batches of events from the stream buffer, it marks them as read by its continuous query and passes them to the parent node in the query plan.
 
 <a name="merge requests"/>
 ##### Merge requests
 
-Once a microbatch of data has been read from the StreamBuffer, the continuous query plan will be executed on it. Since a given CQ may be distributed across multiple hardware nodes, these partial results must be merged together. To achieve this, every CQ is controlled by a coordinator node. Remote CQ nodes will send the reduced partial results to the parent coordinator, where all of the partials are combined. However, the underlying table that backs the CQ's result may be distributed across the cluster. This backing table is called a [continuous view](#continuous views).
+Once a microbatch of data has been read from the stream buffer, the continuous query plan will be executed on it. Since a given CQ may be distributed across multiple hardware nodes, these partial results must be merged together. To achieve this, every CQ is controlled by a coordinator node. Remote CQ nodes will send the reduced partial results to the parent coordinator, where all of the partials are combined. However, the underlying table that backs the CQ's result may be distributed across the cluster. This backing table is called a [continuous view](#continuous views).
 
 As a final step, the combined result must be partitioned by the coordinator based on the continuous view's `DISTRIBUTE BY` clause, and the rows are shipped out to the remote nodes they belong to for final merging with whatever data already exists in the continuous view's underlying table. 
 
@@ -126,7 +126,7 @@ Continuous views (CV) can be thought of as realtime materialized views. They sim
 
     CREATE CONTINUOUS VIEW page_view_counts AS SELECT url, COUNT(*) AS count FROM page_views
 
-After the CV has been created, it must be activated for it to actually begin reading from the page_views stream and updating the underlying table:
+The `SELECT` statement in this CV's definition is what we've previously referred to as a continuous query, and its query plan will have a StreamScan node at its leaf. After the CV has been created, it must be activated for it to actually begin scanning the stream buffer and updating the underlying table:
 
     ACTIVATE page_view_counts
 
