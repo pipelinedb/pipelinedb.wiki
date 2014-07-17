@@ -143,10 +143,12 @@ To retrieve data from the CV, it can be treated like a regular relation:
 <a name="type inference"/>
 ##### Type inference
 
-<a name="materialization"/>
-##### Materialization
+In order to make it as simple as possible for clients to send data to PipelineDB, the streams in a CV's `SELECT` statement do not need to "exist" in the sense that they require predeclared schemas. As long as the client tells the server which decoder to interpret raw events with, types can be be specified directly in the CV's `CREATE` statement using PostgreSQL's casting syntax:
 
-<a name="push"/>
-##### Push
+    SELECT temp::double, value::smallint FROM sensor_stream
+
+Since the server knows how to interpret the raw events from `sensor_stream` into a tuple of raw values (because the client specified a decoder), types can be applied without ever having to declare a schema for each input stream.
+
+
 
 ***
