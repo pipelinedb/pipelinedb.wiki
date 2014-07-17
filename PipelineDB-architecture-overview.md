@@ -111,7 +111,9 @@ A continuous query plan that reads from one or more streams will have a [[Stream
 <a name="merge requests"/>
 ##### Merge requests
 
-Once a microbatch of data has been read from the StreamBuffer, the continuous query plan will be executed on it. Since a given CQ may be distributed across multiple hardware nodes, these partial results must be merged together. To achieve this, every CQ is controlled by a coordinator node. Remote CQ nodes will send the reduced partial results to the parent coordinator, where all of the partials are combined. However, the underlying table that backs the CQ's result may be distributed across the cluster. This backing table is called a [continuous view](#continuous views). Thus the combined result is partitioned by the coordinator based on the continuous view's `DISTRIBUTE BY` clause, and the rows are shipped out to the remote nodes they belong to for final merging with whatever data already exists in the continuous view's underlying table. 
+Once a microbatch of data has been read from the StreamBuffer, the continuous query plan will be executed on it. Since a given CQ may be distributed across multiple hardware nodes, these partial results must be merged together. To achieve this, every CQ is controlled by a coordinator node. Remote CQ nodes will send the reduced partial results to the parent coordinator, where all of the partials are combined. However, the underlying table that backs the CQ's result may be distributed across the cluster. 
+
+This backing table is called a [continuous view](#continuous views). Thus the combined result is partitioned by the coordinator based on the continuous view's `DISTRIBUTE BY` clause, and the rows are shipped out to the remote nodes they belong to for final merging with whatever data already exists in the continuous view's underlying table. 
 
 See [[postgres.c:exec_merge|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1221]] for details on how the merge process works.
 
