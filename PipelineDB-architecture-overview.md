@@ -122,9 +122,23 @@ See [[postgres.c:exec_merge|https://github.com/pipelinedb/pipelinedb/blob/master
 <a name="continuous views"/>
 ### Continuous views
 
-Continuous views can be thought of as realtime materialized views. They simply store the output of continuous queries, and are updated incrementally. The following is an example of how to create a simple continuous view:
+Continuous views (CV) can be thought of as realtime materialized views. They simply store the output of continuous queries, and are updated incrementally. The following is an example of how to create a simple continuous view:
 
-    CREATE CONTINUOUS VIEW page_view_counts AS SELECT url, COUNT(*) FROM page_views
+    CREATE CONTINUOUS VIEW page_view_counts AS SELECT url, COUNT(*) AS count FROM page_views
+
+After the CV has been created, it must be activated for it to actually begin reading from the page_views stream and updating the underlying table:
+
+    ACTIVATE page_view_counts
+
+A CV can similarly be "paused":
+
+    DEACTIVATE page_view_counts
+
+To retrieve data from the CV, it can be treated like a regular relation:
+
+    SELECT * FROM page_view_counts
+    SELECT url FROM page_view_counts WHERE count > 10000
+    SELECT url FROM page_view_counts WHERE url LIKE '%news.ycombinator.com%'
 
 <a name="type inference"/>
 ##### Type inference
