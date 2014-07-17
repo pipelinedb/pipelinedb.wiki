@@ -126,7 +126,7 @@ Continuous views (CV) can be thought of as realtime materialized views. They sim
 
     CREATE CONTINUOUS VIEW page_view_counts AS SELECT url, COUNT(*) AS count FROM page_views
 
-The `SELECT` statement in this CV's definition is what we've previously referred to as a continuous query, and its query plan will have a StreamScan node at its leaf. After the CV has been created, it must be activated for it to actually begin scanning the stream buffer and updating the underlying table:
+The `SELECT` statement in this CV's definition is what we've previously referred to as a continuous query, and its query plan will have a StreamScan node at its leaf. After the CV has been created, it must be activated in order for its `SELECT` statement to begin scanning the stream buffer and updating the underlying table:
 
     ACTIVATE page_view_counts
 
