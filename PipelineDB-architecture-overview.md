@@ -101,7 +101,7 @@ When the buffer becomes full, the next incoming event must evict an event that w
 <a name="query flow"/>
 ### Query flow
 
-Repeated execution
+PipelineDB's continuous query engine works by repeatedly executing a query plan on incoming streams of data, computing partial results which are eventually merged together. This simple model allows us to re-use much of the PostgreSQL query engine, and provides an intuitive way to reason about transactionality in a streaming context. Everything is processed in microbatches.
 
 <a name="streamscan"/>
 ##### StreamScan
