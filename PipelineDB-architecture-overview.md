@@ -122,7 +122,9 @@ See [[postgres.c:exec_merge|https://github.com/pipelinedb/pipelinedb/blob/master
 <a name="continuous views"/>
 ### Continuous views
 
-Once query result computed, read them
+Continuous views can be thought of as realtime materialized views. They simply store the output of continuous queries, and are updated incrementally. The following is an example of how to create a simple continuous view:
+
+    CREATE CONTINUOUS VIEW page_view_counts AS SELECT url, COUNT(*) FROM page_views
 
 <a name="type inference"/>
 ##### Type inference
