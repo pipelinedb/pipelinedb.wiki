@@ -101,10 +101,12 @@ When the buffer becomes full, the next incoming event must evict an event that w
 <a name="query flow"/>
 ### Query flow
 
-Once streamed in, then query flow
+Repeated execution
 
 <a name="streamscan"/>
 ##### StreamScan
+
+A continuous query plan that reads from one or more streams will have a [[StreamScan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/executor/nodeStreamscan.c]] node as one of its leaves. The simplest way to conceptualize a StreamScan node is a sequential table scan performed on an infinite table. A StreamScan opens a reader into the StreamBuffer that will only see events which are relevant to the StreamScan's continuous query plan. As the StreamScan successfully reads batches of events from the StreamBuffer, it marks them as read by its continuous query and passes them to the parent node in the query plan.
 
 <a name="merge requests"/>
 ##### Merge requests
