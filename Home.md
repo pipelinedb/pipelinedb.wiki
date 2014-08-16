@@ -2,6 +2,8 @@ Continuous queries on volatile datasets.
 
 [[Architecture overview|Architecture overview]]
 
+[[Clustering|Clustering]]
+
 [[Development flow|Development flow]]
 
 [[Development gotchas|Development gotchas]]
