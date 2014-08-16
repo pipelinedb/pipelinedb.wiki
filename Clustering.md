@@ -5,6 +5,8 @@ The clustering engine would only be concerned with reliably ingesting streaming 
 The CQ engine should also be as decoupled from the Postgres core as possible. It's only responsibilities should be: 
 
 1) Continuously execute plans on all nodes
+
 2) Continuously send partial results to coordinator process
+
 3) Merge partial results with materialization tables
  
