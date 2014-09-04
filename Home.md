@@ -1,6 +1,6 @@
 Continuous queries on volatile datasets.
 
-[[Architecture overview|Architecture overview]]
+[[Architecture overview|PipelineDB-architecture-overview]]
 
 [[Clustering|Clustering]]
 
