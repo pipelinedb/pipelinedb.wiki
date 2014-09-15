@@ -1,0 +1,24 @@
+### Why are we doing this?
+
+While the tech we are building is at the core of the company, the company itself is what we're really building. We believe that the fundamental purpose of work is to help ourselves live fulfilling lives. Much of that fulfillment can come from having stimulating and challenging work to immerse ourselves in, and much of it can come from the unique liberties, experiences, and rewards we may enjoy as a result of embarking on the risky adventure of building a company.
+
+Our most ambitious goal is to build a thriving organization that demonstrably embodies this principle.
+
+From a technology standpoint, we chose to build PipelineDB based on our previous experience with large-scale stream-processing infrastructure in the ad-tech industry. We discovered that there are many gaps in the relatively infantile stream-processing space, and we're building PipelineDB to fill some of the largest ones in order to create the most value.
+
+And more generally, infrastructure to us is the most interesting type of software to create. Not only is it extremely challenging, but innovative infrastructure has the potential to give organizations completely new capabilities that we ourselves haven't even forseen. Just as innovation within other types of infrastructure such as telecom, transportation and shipping have transformed industries and improved our quality of life in countless ways, software infrastructure can be just as disruptive and meaningful. That's exciting to us.
+
+### Why now? 
+
+At some point, a certain volume and velocity of data reaches an inflection point at which it becomes prohibitively expensive to store everything statically before analyzing it in a reasonable amount of time. Processing data as it's produced can often be a dramatically cheaper alternative in terms of latency and hardware. As data volume and velocity across all industries has been steadily and dramatically increasing, a growing number of organizations are reaching this inflection point and are investing in stream-processing infrastructure as a result. Smaller companies without gigantic datasets are also beginning to favor stream-processing infrastructure as tools developed by and for larger organizations become more available.
+![](http://www.pipelinedb.com/static/images/traction.svg)
+
+Indeed, we are at a unique point in the Information Age at which the default method of understanding digital information is transitioning away from the historically predominant batch and static model to a realtime and continuous model. While this trend has only recently begun to gain critical mass, it is not going to stop, making right now an opportune time to establish a strong foothold in one of the most promising sectors of technology.
+
+### What unique value do we create?
+
+Simplicity and accessibility are the main benefits PipelineDB will offer. Stream-processing systems such as the ones shown above generally expose their functionality through an application development framework. The framework model provides great flexibility because continuous computations can be implemented with arbitrary code. The downsides of this model are an increased complexity, steeper learning curve, and a commitment to a specific development framework. PipelineDB, in contrast, will expose all of its functionality through the ubiquitous SQL.
+
+Another major simplification to stream processing provided by PipelineDB is that it doesn't require an external datastore to store the results of continuous computations. Other stream processing frameworks generally don't manage long-term state, so an external system is required to augment the continuous processing layer. PipelineDB will take a different approach by seamlessly integrating computation with relational storage on the same hardware, so that continuous results are always available via regular SQL queries issued to the same systems that's running continuous SQL queries.
+
+### Let's dive in
