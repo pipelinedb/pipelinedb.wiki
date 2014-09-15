@@ -24,3 +24,13 @@ Simplicity and accessibility are the main benefits PipelineDB will offer. Stream
 Another major simplification to stream processing provided by PipelineDB is that it doesn't require an external datastore to store the results of continuous computations. Other stream processing frameworks generally don't manage long-term state, so an external system is required to augment the continuous processing layer. PipelineDB will take a different approach by seamlessly integrating computation with relational storage on the same hardware, so that continuous results are always available via regular SQL queries issued to the same systems that's running continuous SQL queries.
 
 ### Let's dive in
+
+Below you'll find selected readings that will give you a good primer for understanding and working with the PipelineDB architecture and code base.
+
+#### Practical
+* [[Introduction to Hacking PostgreSQL|http://www.neilconway.org/talks/hacking/hack_slides.pdf]] - Practical guide to working in the PostgreSQL code base. Since PipelineDB is based off of Postgres, this is obviously useful.
+* [[PostgreSQL style guide|http://www.postgresql.org/docs/current/static/source.html]] - PostgreSQL has a reasonable and pragmatic style guide, and we try to adhere to it as much as possible. 
+
+#### Theory
+
+#### Earlier related technology
