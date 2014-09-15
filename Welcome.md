@@ -37,9 +37,13 @@ Below you'll find selected readings that will give you a good primer for underst
 
 #### Theory
 
-* [[MillWheel: Fault-Tolerant Stream Processing at
-Internet Scale|http://www.cs.cmu.edu/~pavlo/courses/fall2013/static/papers/p734-akidau.pdf]] - Google's internal framework for stream processing applications. It's not SQL-based, but it is useful for understanding some of the common properties and challenges of stream-processing systems.
+* [[MillWheel: Fault-Tolerant Stream Processing at Internet Scale|http://www.cs.cmu.edu/~pavlo/courses/fall2013/static/papers/p734-akidau.pdf]] - Google's internal framework for stream processing applications. It's not SQL-based, but it is useful for understanding some of the common properties and challenges of stream-processing systems.
 
-* [[Photon: Fault-tolerant and Scalable Joining of
-Continuous Data Streams|http://static.googleusercontent.com/media/research.google.com/en/us/pubs/archive/41318.pdf]] - Research by Google on the topic of joining streams of data. This is interesting to read because stream-stream joins are probably the most challenging area in stream processing. Joins on tables are hard, and stream-stream joins are effectively joins on infinitely large tables.
+* [[Fault-tolerant and Scalable Joining of Continuous Data Streams|http://static.googleusercontent.com/media/research.google.com/en/us/pubs/archive/41318.pdf]] - Research by Google on the topic of joining streams of data. This is interesting to read because stream-stream joins are probably the most challenging area in stream processing. Joins on tables are hard, and stream-stream joins are effectively joins on infinitely large tables.
+
 #### Earlier related technology
+
+* [[Aurora|http://www.complexevents.com/wp-content/uploads/2006/01/cidr03.pdf]] - This research eventually led to [[StreamBase|http://en.wikipedia.org/wiki/StreamBase_Systems]]. StreamBase was acquired by TIBCO in 2013. They mostly catered to the financial trading industry, and as a result StreamBase is built for very high-throughput, low latency queries over small windows of time. 
+
+* [[Continuous Analytics Over Discontinuous Streams|http://www.eecs.berkeley.edu/~franklin/Papers/sigmod10krishnamurthy.pdf]] - This is the research that eventually led to [[Truviso|http://en.wikipedia.org/wiki/Truviso]], which is the company whose technology was the most similar to PipelineDB. We've interviewed their founders extensively and are in contact with them still. The company was eventually acquired by Cisco after they suffered a number of business and operational issues. In terms of technology, the founders have said they regret a few things. First, they spent too much time on trying to make the system transparently handle out-of-order data. Secondly, they didn't have good scale-out support. Finally, their query engine took the union of all continuous queries and ran it as a single, massive equivalent query. This introduced way too much complexity and was only interesting in an academic sense.
+
