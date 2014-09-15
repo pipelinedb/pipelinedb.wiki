@@ -37,4 +37,9 @@ Below you'll find selected readings that will give you a good primer for underst
 
 #### Theory
 
+* [[MillWheel: Fault-Tolerant Stream Processing at
+Internet Scale|http://www.cs.cmu.edu/~pavlo/courses/fall2013/static/papers/p734-akidau.pdf]] - Google's internal framework for stream processing applications. It's not SQL-based, but it is useful for understanding some of the common properties and challenges of stream-processing systems.
+
+* [[Photon: Fault-tolerant and Scalable Joining of
+Continuous Data Streams|http://static.googleusercontent.com/media/research.google.com/en/us/pubs/archive/41318.pdf]] - Research by Google on the topic of joining streams of data. This is interesting to read because stream-stream joins are probably the most challenging area in stream processing. Joins on tables are hard, and stream-stream joins are effectively joins on infinitely large tables.
 #### Earlier related technology
