@@ -1,4 +1,4 @@
-Welcome to PipelineDB! You are going to learn a lot over the next couple of weeks, and will be exposed to some of the most interesting concepts in computer science theory and software, and understand how they are applied in practice. But before we go down the rabbit hole, it is important that you to understand the greater motivation and purpose behind what we're doing, and what you are now a part of. Without further ado:
+Welcome to PipelineDB! You are going to learn a lot over the next couple of weeks, and will be exposed to some of the most interesting concepts in computer science theory and software. But before we go down the rabbit hole, it is important that you to understand the greater motivation and purpose behind what we're doing, and what you are now a part of. Without further ado:
 
 ### Why are we doing this?
 
