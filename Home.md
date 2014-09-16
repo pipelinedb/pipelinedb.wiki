@@ -1,3 +1,7 @@
+[[Welcome|Welcome]]
+
+[[Lifecycle of a query|Lifecycle of a query]]
+
 [[Architecture overview|PipelineDB-architecture-overview]]
 
 [[Clustering|Clustering]]
