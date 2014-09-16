@@ -91,7 +91,10 @@ That looks better. The bitmap index scan is created in [[createplan.c:create_bit
 
 ### Executor
 
-Once a query plan has been chosen, it is [[passed to the executor|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1268]]. [[pquery.c:PortalRun|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/pquery.c#L781]] is the executor's entry point, which ultimately calls [[execMain.c:ExecutePlan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/executor/execMain.c#L1567]]. `ExecutePlan` recursively calls [[execMain.c:execProcNode]] on each query node, which produces the appropriate output for the given node. The output of a given query node is the input of its parent node, and output of the root node is the final result of the query that is to be consumed by the client.
+Once a query plan has been chosen, it is [[passed to the executor|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1268]]. [[pquery.c:PortalRun|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/pquery.c#L781]] is the executor's entry point, which ultimately calls [[execMain.c:ExecutePlan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/executor/execMain.c#L1567]]. `ExecutePlan` recursively calls [[execMain.c:execProcNode|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/executor/execProcnode.c#L426]] on each query node, which produces the appropriate output for the given node. The output of a query node is the input of its parent node, and output of the root node is the final result of the query that is to be consumed by the client. 
+
+Start at [[the switch statement|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/executor/execProcnode.c#L445]] in `execProcNode` to get an idea of how each node type is executed.
+
 
 ### Client response
 
