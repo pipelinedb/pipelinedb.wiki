@@ -23,3 +23,13 @@ Query messages are ultimately passed to [[postgres.c:exec_simple_query|https://g
 If you'd like to see what parse trees actually look like, the [[debug_print_parse|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L386]] configuration parameter can be set to 'on'. These configuration files are found in `/path/to/dev/installation/<node name>/postgresql.conf`.
 
 ### Analyzer
+
+Once a raw query has been parsed into a tree, it can be semantically analyzed and transformed into one or more equivalent queries. An example of why this is necessary is views. A non-materialized view doesn't have an underlying table, but clients can query the view as if it's a regular table. This is possible because queries against views are rewritten as one or more queries against the actual tables that the views relate to. For example, consider the view: 
+
+    CREATE VIEW example_view AS SELECT * FROM table WHERE table.column = 'foo';
+
+When a `SELECT` is issued against `example_view`,
+
+    SELECT * FROM example_view;
+
+the analyzer will recognize that `example_view` is a view and it will rewrite the parsed `SELECT` tree into a tree given by `SELECT * FROM table WHERE table.column = 'foo'.
