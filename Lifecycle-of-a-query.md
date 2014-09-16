@@ -74,6 +74,7 @@ Now let's add an index to see if we can make the plan smarter:
     pipeline -c "CREATE INDEX planz_id_index ON planz(id);
 ```
 pipeline -p 5433
+EXPLAIN ANALYZE SELECT * FROM table WHERE id = 42;
                                                    QUERY PLAN                                                    
 -----------------------------------------------------------------------------------------------------------------
  Bitmap Heap Scan on planz  (cost=4.20..13.67 rows=6 width=36) (actual time=0.029..0.029 rows=0 loops=1)
