@@ -87,12 +87,11 @@ EXPLAIN ANALYZE SELECT * FROM table WHERE id = 42;
 (5 rows)
 ```
 
-
 That looks better. The bitmap index scan is created in [[createplan.c:create_bitmap_scan_plan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/optimizer/plan/createplan.c#L1480]]. Plan trees can also be examined by turning 'on' [[debug_print_plan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L388]]. 
 
 ### Executor
 
-Coming...
+Once a query plan has been chosen, it is [[passed to the executor|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1268]]. The executor recursively traverses the plan tree and produces the appropriate output at each node. [[pquery.c:PortalRun|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/pquery.c#L781]] is the executor's entry point. The output of a given query node is the input of its parent node. The output of the root node is the result of the query that is to be consumed by the client.
 
 ### Client response
 
