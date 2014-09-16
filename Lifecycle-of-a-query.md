@@ -13,6 +13,14 @@ Each cient request is serviced by a single process. Since PostgreSQL is a single
 * No backend processes are available, so a [[new one is forked|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/postmaster/postmaster.c#L1712]] by the postmaster process. The postmaster is essentially a proxy server as well as a supervisor for its children processes.
 
 ### Parser
+
+
+After a client connects to a backend, the backend process reads the client's message. Once the message type is known, it is [[passed to a switch statement|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L4533]] that invokes the appropriate functionality for the given message type. For the purposes of this document, we're going to focus on 'Q' messages, which are, not surprisingly, queries. 
+
+Query messages are ultimately passed to [[postgres.c:exec_simple_query|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1046]]. It's worth noting that the name of this function is somewhat misleading: most queries are processed by `exec_simple_query`, including ones that are extremely complex. `exec_standard_query` or `exec_query` might have been better names for it. However, other query types such as cursor opens, fetches, and `BIND` statements are processed by their own functions.
+
+[[Parsing the query|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1099]] is the first step of `exec_simple_query`. The parser takes the raw input SQL and parses it into a tree of query nodes, which is the ideal data structure for representing arbitrary combinations of inputs, outputs, and operations. The node types comprising a parsed query tree are in [[parsenodes.h|https://github.com/pipelinedb/pipelinedb/blob/master/src/include/nodes/parsenodes.h]]. Have a look at some of the more familiar parse nodes such as `SelectStmt` and `InsertStmt` to get an idea of how they relate to the raw SQL that produced them.
+
 ### Analyzer
 ### Planner
 ### Executor
