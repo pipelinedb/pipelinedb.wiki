@@ -86,7 +86,7 @@ EXPLAIN ANALYZE SELECT * FROM table WHERE id = 42;
 ```
 
 
-Plan trees can also be examined by turning 'on' [[debug_print_plan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L388]]. 
+That looks better. Plan trees can also be examined by turning 'on' [[debug_print_plan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L388]]. 
 
 
 
