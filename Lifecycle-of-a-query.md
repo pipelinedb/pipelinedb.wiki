@@ -44,18 +44,7 @@ To see the results of the analyzer, turn 'on' [[debug_print_rewritten|https://gi
 
 After a parse tree has been analyzed and transformed, it becomes an actual [[Query|https://github.com/pipelinedb/pipelinedb/blob/master/src/include/nodes/parsenodes.h#L104]] object, which is then [[passed to the planner|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1239]]. Given a `Query`, the planner generates another type of tree: a plan tree, whose node types can be found in [[plannodes.h|https://github.com/pipelinedb/pipelinedb/blob/master/src/include/nodes/plannodes.h]]. Plan trees describe how a query result can actually be obtained as cheaply as possible. For example, if a table has an index on it and a query with a `WHERE` clause is being planned, the plan will likely use an [[IndexScan|https://github.com/pipelinedb/pipelinedb/blob/master/src/include/nodes/plannodes.h#L333]] instead of a [[SeqScan|https://github.com/pipelinedb/pipelinedb/blob/master/src/include/nodes/plannodes.h#L287]].
 
-Query plans can be examined using the `EXPLAIN ANALYZE` command,
-
-```
-EXPLAIN ANALYZE SELECT * FROM table;
-                                            QUERY PLAN                                            
---------------------------------------------------------------------------------------------------
- Seq Scan on table  (cost=0.00..34.00 rows=2400 width=4) (actual time=0.002..0.002 rows=0 loops=1)
- Total runtime: 0.108 ms
-(2 rows)
-```
-
-and query plan trees can be examined by turning 'on' [[debug_print_plan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L388]]. Note: if you use `EXPLAIN ANALYZE` while connected to a coordinator process, the underlying plan executed on datanodes will be hidden:
+Query plans can be examined using the `EXPLAIN ANALYZE` command. Note: if you use `EXPLAIN ANALYZE` while connected to a coordinator process, the underlying plan executed on datanodes will be hidden:
 
 ```
                                                       QUERY PLAN                                                      
@@ -68,7 +57,25 @@ and query plan trees can be examined by turning 'on' [[debug_print_plan|https://
 
 To understand what plans will actually be carried out on the datanodes, connect to an actual datanode rather than the coordinator by specifying the datanode's port:
 
-    pipeline -p 5433
+    CREATE TABLE planz (id integer, data text);
+
+```
+pipeline -p 5433
+EXPLAIN ANALYZE SELECT * FROM table WHERE id = 42;
+                                            QUERY PLAN                                            
+--------------------------------------------------------------------------------------------------
+ Seq Scan on table  (cost=0.00..34.00 rows=2400 width=4) (actual time=0.002..0.002 rows=0 loops=1)
+ Total runtime: 0.108 ms
+(2 rows)
+```
+
+Now let's add
+
+Plan trees can also be examined by turning 'on' [[debug_print_plan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L388]]. 
+
+
+
+
 
 ### Executor
 
