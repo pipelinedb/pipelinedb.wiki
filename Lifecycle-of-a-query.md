@@ -95,7 +95,7 @@ Once a query plan has been chosen, it is [[passed to the executor|https://github
 
 Start at [[the switch statement|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/executor/execProcnode.c#L445]] in `execProcNode` to get an idea of how each node type is executed.
 
-
 ### Client response
 
-Coming...
+Tuples are sent to the client from [[within the ExecutePlan function|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/executor/execMain.c#L1650]]. Each tuple produced by `ExecProcNode` is passed to the plan's destination receiver [[via a function associated with that receiver|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/executor/execMain.c#L1650]]. The most common receiver is a regular client receiver that is [[created in exec_simple_query|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1315]].
+This receiver is created
