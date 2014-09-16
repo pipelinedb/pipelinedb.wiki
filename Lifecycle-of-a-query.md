@@ -23,6 +23,3 @@ Query messages are ultimately passed to [[postgres.c:exec_simple_query|https://g
 If you'd like to see what parse trees actually look like, the [[debug_print_parse|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L386]] configuration parameter can be set to 'on'. These configuration files are found in `/path/to/dev/installation/<node name>/postgresql.conf`.
 
 ### Analyzer
-### Planner
-### Executor
-### Client response
