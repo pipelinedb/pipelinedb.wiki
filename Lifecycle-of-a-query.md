@@ -32,4 +32,4 @@ When a `SELECT` is issued against `example_view`,
 
     SELECT * FROM example_view;
 
-the analyzer will recognize that `example_view` is a view and it will rewrite the parsed `SELECT` tree into a tree given by `SELECT * FROM table WHERE table.column = 'foo'.
+the analyzer will recognize that `example_view` is a view and it will rewrite the parsed `SELECT` tree into the tree given by `SELECT * FROM table WHERE table.column = 'foo'`.
