@@ -55,7 +55,21 @@ EXPLAIN ANALYZE SELECT * FROM table;
 (2 rows)
 ```
 
-and query plan trees can be examined by turning 'on' [[debug_print_plan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L388]].
+and query plan trees can be examined by turning 'on' [[debug_print_plan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L388]]. Note: if you use `EXPLAIN ANALYZE` while connected to a coordinator process, the underlying plan executed on datanodes will be hidden:
+
+```
+                                                      QUERY PLAN                                                      
+----------------------------------------------------------------------------------------------------------------------
+ Data Node Scan on "__REMOTE_FQS_QUERY__"  (cost=0.00..0.00 rows=0 width=0) (actual time=1.037..1.037 rows=0 loops=1)
+   Node/s: datanode0, datanode1, datanode2, datanode3
+ Total runtime: 1.136 ms
+(3 rows)
+```
+
+To understand what plans will actually be carried out on the datanodes, connect to an actual datanode rather than the coordinator by specifying the datanode's port:
+
+    pipeline -p 5433
+
 ### Executor
 
 Coming...
