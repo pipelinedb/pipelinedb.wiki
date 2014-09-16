@@ -88,7 +88,7 @@ EXPLAIN ANALYZE SELECT * FROM table WHERE id = 42;
 ```
 
 
-That looks better. Plan trees can also be examined by turning 'on' [[debug_print_plan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L388]]. 
+That looks better. The bitmap index scan is created in [[createplan.c:create_bitmap_scan_plan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/optimizer/plan/createplan.c#L1480]]. Plan trees can also be examined by turning 'on' [[debug_print_plan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L388]]. 
 
 
 
