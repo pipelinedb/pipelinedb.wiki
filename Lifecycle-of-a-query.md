@@ -40,7 +40,7 @@ The analyzer also normalizes query trees as much as possible so that further lev
 
 ### Planner
 
-Coming...
+After a parse tree has been analyzed and transformed, it becomes an actual [[Query|https://github.com/pipelinedb/pipelinedb/blob/master/src/include/nodes/parsenodes.h#L104]] object, which is then [[passed to the planner|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1239]]. Given a `Query`, the planner generates another type of tree: a plan tree. The types of nodes that comprise a plan tree can be found in [[plannodes.h|https://github.com/pipelinedb/pipelinedb/blob/master/src/include/nodes/plannodes.h]].
 
 ### Executor
 
