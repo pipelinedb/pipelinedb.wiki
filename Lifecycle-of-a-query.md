@@ -37,3 +37,15 @@ the analyzer will recognize that `example_view` is a view and it will rewrite th
     SELECT * FROM table WHERE table.column = 'foo';
 
 The analyzer also normalizes query trees as much as possible so that further levels of query processing can safely make assumptions about their input. Take a look at [[analyze.c:transformStmt|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/parser/analyze.c#L251]] to get an idea of how different query types are analyzed and normalized before being passed to the next stage of execution.
+
+### Planner
+
+Coming...
+
+### Executor
+
+Coming...
+
+### Client response
+
+Coming...
