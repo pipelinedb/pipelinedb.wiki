@@ -24,7 +24,7 @@ If you'd like to see what parse trees actually look like, the [[debug_print_pars
 
 ### Analyzer
 
-Once a raw query has been parsed into a tree, it can be semantically analyzed and transformed into one or more equivalent queries. An example of why this is necessary is views. A non-materialized view doesn't have an underlying table, but clients can query the view as if it's a regular table. This is possible because queries against views are rewritten as one or more queries against the actual tables that the views relate to. For example, consider the view: 
+Once a raw query has been parsed into a tree, it can be semantically [[analyzed and transformed|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1236]] into one or more equivalent queries. An example of why this is necessary is views. A non-materialized view doesn't have an underlying table, but clients can query the view as if it's a regular table. This is possible because queries against views are rewritten as one or more queries against the actual tables that the views relate to. For example, consider the view: 
 
     CREATE VIEW example_view AS SELECT * FROM table WHERE table.column = 'foo';
 
