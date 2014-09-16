@@ -20,6 +20,8 @@ Query messages are ultimately passed to [[postgres.c:exec_simple_query|https://g
 
 [[Parsing the query|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L1099]] is the first step of `exec_simple_query`. The parser takes the raw input SQL encoded in the 'Q' message and parses it into a tree of query nodes, which is the ideal data structure for representing arbitrary combinations of inputs, outputs, and operations. The node types comprising a parsed query tree are in [[parsenodes.h|https://github.com/pipelinedb/pipelinedb/blob/master/src/include/nodes/parsenodes.h]]. Have a look at some of the more familiar parse nodes such as `SelectStmt` and `InsertStmt` to get an idea of how they relate to the raw SQL that produced them.
 
+If you'd like to see what parse trees actually look like, the [[debug_print_parse|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L386]] configuration parameter can be set to 'on'. These configuration files are found in /path/to/dev/installation/<node name>/postgresql.conf.
+
 ### Analyzer
 ### Planner
 ### Executor
