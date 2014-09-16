@@ -57,7 +57,7 @@ Query plans can be examined using the `EXPLAIN ANALYZE` command. Note: if you us
 
 To understand what plans will actually be carried out on the datanodes, connect to an actual datanode rather than the coordinator by specifying the datanode's port:
 
-    CREATE TABLE planz (id integer, data text);
+    pipeline -c "CREATE TABLE planz (id integer, data text)"
 
 ```
 pipeline -p 5433
@@ -69,7 +69,21 @@ EXPLAIN ANALYZE SELECT * FROM table WHERE id = 42;
 (2 rows)
 ```
 
-Now let's add
+Now let's add an index to see if we can make the plan smarter:
+
+    pipeline -c "CREATE INDEX planz_id_index ON planz(id);
+```
+pipeline -p 5433
+                                                   QUERY PLAN                                                    
+-----------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on planz  (cost=4.20..13.67 rows=6 width=36) (actual time=0.029..0.029 rows=0 loops=1)
+   Recheck Cond: (id = 42)
+   ->  Bitmap Index Scan on id_index  (cost=0.00..4.20 rows=6 width=0) (actual time=0.015..0.015 rows=0 loops=1)
+         Index Cond: (id = 42)
+ Total runtime: 0.167 ms
+(5 rows)
+```
+
 
 Plan trees can also be examined by turning 'on' [[debug_print_plan|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/utils/misc/postgresql.conf.sample#L388]]. 
 
