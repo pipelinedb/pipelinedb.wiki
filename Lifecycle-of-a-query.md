@@ -55,7 +55,7 @@ Query plans can be examined using the `EXPLAIN ANALYZE` command. Note: if you us
 (3 rows)
 ```
 
-To understand what plans will actually be carried out on the datanodes, connect to an actual datanode rather than the coordinator by specifying the datanode's port:
+To understand what plans will actually be carried out on the datanodes, connect to a datanode rather than the coordinator by specifying the datanode's port:
 
     pipeline -c "CREATE TABLE planz (id integer, data text)"
 
