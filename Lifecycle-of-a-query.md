@@ -2,7 +2,7 @@ This document discusses each major component of the query path, from client requ
 
 ### Client request
 
-The lifecycle of a query begins when a client issues a request to the server. PostgreSQL uses a simple message format: a message's first byte indicates its type (e.g. query, row transfer, open cursor, etc.), and its second byte specifies its length. The message body is then encoded in whatever format is associated with the given message type. Have a look at some of the [[message types that PostgreSQL uses|http://www.postgresql.org/docs/9.4/static/protocol-message-formats.html]].
+The lifecycle of a query begins when a client issues a request to the server. PostgreSQL uses a simple message format: a message's first byte indicates its type (e.g. query, row transfer, open cursor, etc.), and its next four bytes specify its length. The message body is then encoded in whatever format is associated with the given message type. Have a look at some of the [[message types that PostgreSQL uses|http://www.postgresql.org/docs/9.4/static/protocol-message-formats.html]].
 
 The message types used by clients are wrapped in a library called [[libpq|http://www.postgresql.org/docs/9.4/static/libpq.html]]. Its prototypes can be found here: [[https://github.com/pipelinedb/pipelinedb/tree/master/src/include/libpq|https://github.com/pipelinedb/pipelinedb/tree/master/src/include/libpq]].
 
