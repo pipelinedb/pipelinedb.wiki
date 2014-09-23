@@ -8,7 +8,7 @@ The message types used by clients are wrapped in a library called [[libpq|http:/
 
 Each cient request is serviced by a single process. Since PostgreSQL is a single-threaded system, all concurrency happens at the process level. A client can obtain its backend process in one of two ways:
 
-* There is already a backend process running that isn't busy so it connects to the client. Running backend processes [[continuously try to read new incoming messages|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L4509]] when they're not actually processing a query, so a process that's not doing any work can pick up a client's request.
+* There is already a backend process running that isn't busy so it connects to the client. Running backend processes [[continuously try to read new incoming messages|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/tcop/postgres.c#L4515]] when they're not actually processing a query, so a process that's not doing any work can pick up a client's request.
 
 * No backend processes are available, so a [[new one is forked|https://github.com/pipelinedb/pipelinedb/blob/master/src/backend/postmaster/postmaster.c#L1712]] by the postmaster process. The postmaster is essentially a proxy server as well as a supervisor for its children processes.
 
