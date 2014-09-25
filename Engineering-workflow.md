@@ -24,7 +24,7 @@ All of our work is organized into two-week sprints. This helps us stay focused a
 
 ### Branching
 
-Ideally, every issue is implemented/fixed on its own branch. When you begin working on something new, create a new branch off of `master`. Give the branch a name that begins with the corresponding ticket's number, then a couple of words that make it human readable. e.g.: `777-fix-memory-leak`.
+Ideally, every issue is implemented or fixed on its own branch. When you begin working on something new, create a new branch off of `master`. Give the branch a name that begins with the corresponding ticket's number, then a couple of words that make it human readable. e.g.: `777-fix-memory-leak`.
 
 ### Review
 
