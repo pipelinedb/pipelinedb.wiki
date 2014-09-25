@@ -20,7 +20,7 @@ This document describes the PipelineDB engineering workflow, and the tools we us
 
 ### Sprints
 
-All of our work is organized into two-week sprints. This helps us stay focused as well as keep track of our progress. A [[GitHub milestone|https://github.com/pipelinedb/pipelinedb/milestones]] is created for each sprint. In HuBoard, you can move the tickets that represent your sprint's work into the "sprint" column and prioritize them. Stuff you're actively working on during the sprint can be put into the "active" column.
+All of our work is organized into two-week sprints. This helps us stay focused as well as keep track of our progress. A [[GitHub milestone|https://github.com/pipelinedb/pipelinedb/milestones]] is created for each sprint. A GitHub milestone is just a group of GitHub tickets. In HuBoard, you can move the tickets that represent your sprint's work into the "sprint" column and prioritize them. Stuff you're actively working on during the sprint can be put into the "active" column.
 
 ### Branching
 
