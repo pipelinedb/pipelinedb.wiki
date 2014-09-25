@@ -26,6 +26,6 @@ All of our work is organized into two-week sprints. This helps us stay focused a
 
 Ideally, every issue is implemented or fixed on its own branch. When you begin working on something new, create a new branch off of `master`. Give the branch a name that begins with the corresponding ticket's number, then a couple of words that make it human readable. e.g.: `777-fix-memory-leak`.
 
-### Review
+### Code review
 
 Once you're done with a ticket, submit a pull request for it with a useful description about the changes you made. Whoever is reviewing your code likely doesn't have as much context as you, so including a description is often a helpful thing to do. Also point out anything specific you'd like the reviewers to look for. Once all of the pull request's issues (if any) have been addressed and the tests pass, it will be merged into `master`.
