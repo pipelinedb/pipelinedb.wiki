@@ -16,11 +16,11 @@ What we decide to not spend time on is just as important as what we do focus on,
 
 Each of these occurrences effectively results in the loss of `n` events.
 
-**Streaming JOINs**
+**Streaming JOINs** - streaming joins are logically equivalent to joining infinitely large tables, so not surprisingly they can become incredibly complex and are an active area of research. Based on our extensive conversations with companies, streaming joins aren't as important as things like continuous windowing and aggregation, so we're not going to spend time on them for the alpha. 
 
-stream-stream joins are logically equivalent to joining infinitely large tables, so not surprisingly they can become incredibly complex and are an active area of research. Based on our extensive conversations with companies, streaming joins aren't as important as things like continuous windowing and aggregation, so we're not going to spend time on them for the alpha. Additionally, in order to make stream-stream joins feasible we will need to impose certain constraints such as temporal restrictions and other optimizations, so it will be important to see how companies are using PipelineDB so we can implement stream-stream joins in a way that makes sense. 
+Additionally, in order to make streaming joins feasible we will need to impose certain constraints such as temporal restrictions and other optimizations, so it will be important to see how companies are using PipelineDB so we can implement stream-stream joins in a way that makes sense. 
 
-**Note:** JOINs are a higher priority than transactionality, so if we have the time we may ship very minimal stream-stream JOIN support in the alpha.
+**Note:** streaming joins are a higher priority than transactionality, so if we have the time we may ship very minimal join support in the alpha.
 
 ### Core
 ### Windowing
