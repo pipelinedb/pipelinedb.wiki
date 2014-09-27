@@ -56,7 +56,12 @@ A number of query nodes must be adapted for repeated execution by the continuous
 * `nodeUnique.c`
 * `nodeWindowAgg.c`
 
-The nodes that have been excluded from this list are main join and index scan nodes, which aren't relevant to the alpha.
+The nodes that have been excluded from this list are mainly join and index scan nodes, which aren't relevant to the alpha. There are a few query nodes that will likely be useful in the future but aren't a high priority right now:
+
+* `nodeRecursiveunion.c`
+* `nodeCtescan.c`
+* `nodeForeignscan.c`
+* `nodeFunctionscan.c`
 
 #### Functional coverage (phase 0)
 
