@@ -40,7 +40,8 @@ Additionally, in order to make streaming joins feasible we will need to impose c
 
 The analyzer and planner must be adapted to work with relations that don't exist. Currently they both rely heavily on the catalog to generate their output, but CQs may be run on streams that don't exist in the catalog:
 
-    SELECT url::text FROM stream WHERE url LIKE '%some/url%' 
+    -- stream doesn't exist in the catalog
+    CREATE CONTINUOUS VIEW cv AS SELECT url::text FROM stream WHERE url LIKE '%some/url%' 
 
 For such queries, we need to infer from the target list all of the relevant information that is usually pulled from the catalog.
 
