@@ -40,7 +40,8 @@ Additionally, in order to make streaming joins feasible we will need to impose c
 
 #### Query nodes
 
-A number of query nodes must be adapted for repeated execution by the continuous executor.
+A number of query nodes must be adapted for repeated execution by the continuous executor:
+
 
 #### Functional coverage (phase 0)
 
