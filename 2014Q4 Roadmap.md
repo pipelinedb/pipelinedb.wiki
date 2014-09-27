@@ -42,6 +42,21 @@ Additionally, in order to make streaming joins feasible we will need to impose c
 
 A number of query nodes must be adapted for repeated execution by the continuous executor:
 
+* `nodeAgg.c`
+* `nodeAppend.c`
+* `nodeGroup.c`
+* `nodeLimit.c`
+* `nodeMaterial.c`
+* `nodeSetOp.c`
+* `nodeSort.c`
+* `nodeStreamscan.c`
+* `nodeSubplan.c`
+* `nodeSubqueryscan.c`
+* `nodeTuplestoreScan.c`
+* `nodeUnique.c`
+* `nodeWindowAgg.c`
+
+The nodes that have been excluded from this list are main join and index scan nodes, which aren't relevant to the alpha.
 
 #### Functional coverage (phase 0)
 
