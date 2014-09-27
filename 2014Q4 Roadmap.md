@@ -2,6 +2,8 @@
 
 The major goal for Q4 is to ship a minimal alpha release. Dozens of big name brands and hudreds of smaller shops are eagerly awaiting our alpha release, and we now have the resources to get it to them. Our focus will be on completing the implementation of a small number of stable and performant features instead of aiming for a wider breadth of less stable functionality. The work required to complete the alpha release is discussed below, broken down by each major component.
 
+***
+
 ### Excluded
 
 What we decide to not spend time on is just as important as what we do focus on, and we've decided to exclude a couple of major components from the alpha:
