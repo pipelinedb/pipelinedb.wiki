@@ -36,6 +36,10 @@ Additionally, in order to make streaming joins feasible we will need to impose c
 
 ## Core
 
+#### Analyzer/planner
+
+#### Query nodes
+
 #### Functional coverage (phase 0)
 
 The functions that potentially need to be adapted to work in a continuous, incremental context are functions that operate on ranges of input rows. Namely, this includes the [[window|http://www.postgresql.org/docs/9.4/static/functions-window.html]] and [[aggregate|http://www.postgresql.org/docs/9.4/static/functions-aggregate.html]] functions. Note that there is some overlap between each phase of the alpha functional coverage. The window implementation (phase 1) will know how to **remove** information from aggregate results, whereas the core implementation (phase 0) will only know how to advance aggregate results forward.
