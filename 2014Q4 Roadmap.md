@@ -38,6 +38,12 @@ Additionally, in order to make streaming joins feasible we will need to impose c
 
 #### Analyzer/planner
 
+The analyzer and planner must be adapted to work with relations that don't exist. Currently they both rely heavily on the catalog to generate their output, but CQs may be run on streams that don't exist in the catalog:
+
+    SELECT url::text FROM stream WHERE url LIKE '%some/url%' 
+
+For such queries, we need to infer from the target list all of the relevant information that is usually pulled from the catalog.
+
 #### Query nodes
 
 A number of query nodes must be adapted for repeated execution by the continuous executor:
