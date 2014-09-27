@@ -4,6 +4,8 @@ The major goal for Q4 is to ship a minimal alpha release. Dozens of big name bra
 
 ### Excluded
 
+What we decide to not spend time on is just as important as what we do focus on, and we've decided to exclude a couple of major components from the alpha:
+
 **End-to-end transactionality** - Full transactionality adds too much unnecessary complexity to what no one is expecting to be a production-stable release. It also isn't even clear to us yet how important transactions are going to be in a high-velocity, streaming context. Companies may not event care about full end-to-end transactions so we're mostly leaving them out of the alpha. Incremental updates to continuous materialization tables are transactional, but event ingestion and partial query result generation are not. This results in three relatively minor data loss scenarios:
 
 * A crash occurrs after `n` events have been appended to the stream buffer, and these `n` events are never read by any CQs.
