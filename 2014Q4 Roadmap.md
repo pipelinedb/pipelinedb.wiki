@@ -7,7 +7,9 @@ The major goal for Q4 is to ship a minimal alpha release. Dozens of big name bra
 **End-to-end transactionality** - Full transactionality adds too much unnecessary complexity to what no one is expecting to be a production-stable release. It also isn't even clear to us yet how important transactions are going to be in a high-velocity, streaming context. Companies may not event care about full end-to-end transactions so we're mostly leaving them out of the alpha. Incremental updates to continuous materialization tables are transactional, but event ingestion and partial query result generation are not. This results in three relatively minor data loss scenarios:
 
 * A crash occurrs after `n` events have been appended to the stream buffer, and these `n` events are never read by any CQs.
+
 * A crash occurrs after a partial result from a batch containing `n` events has been computed, but before it is sent to the combiner for disk syncing.
+
 * A crash occurrs after a partial result from a batch containing `n` events has been computed and received by a combiner but before it is synced to disk.
 
 Each of these occurrences effectively results in the loss of `n` events.
