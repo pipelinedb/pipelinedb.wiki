@@ -25,6 +25,8 @@ Additionally, in order to make streaming joins feasible we will need to impose c
 
 **Note:** streaming joins are a higher priority than transactionality, so if we have the time we may ship very minimal join support in the alpha.
 
+***
+
 ### Core
 ### Windowing
 ### Push
