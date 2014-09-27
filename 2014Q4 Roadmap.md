@@ -91,7 +91,7 @@ The functions that must be adapted to work with the CQ engine are:
 
 * Passing tests that verify the analyzer and planner properly infer types from nonexistent streams
 * Passing tests for running CQs involving every node type listed above
-* Passing tests for running CQs involving all non-windowed aggregate functions listed above
+* Passing tests for running CQs involving all functions listed above
 * Passing tests that verify CQs run successfully without failures over extended periods of time
 
 
