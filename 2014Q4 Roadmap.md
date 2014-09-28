@@ -50,6 +50,7 @@ For such queries, we need to infer from the target list all of the relevant info
 A number of query nodes must be adapted for repeated execution by the continuous executor:
 
 * `nodeAgg.c`
+  * We must take into consideration all forms of [[aggregation syntax|http://www.postgresql.org/docs/9.1/static/sql-expressions.html#SYNTAX-AGGREGATES]] that make sense for CQs
 * `nodeAppend.c`
 * `nodeGroup.c`
 * `nodeLimit.c`
