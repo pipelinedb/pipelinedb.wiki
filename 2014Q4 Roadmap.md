@@ -149,8 +149,8 @@ The windowing infrastructure's most fundamental responsibility is to provide the
 This windowed query result update will probably need to happen in potentially three ways:
 
 * On each continuous query execution
-* In a background task
 * At query result read time
+* In a background task
 
 #### Functional coverage (phase 1)
 
