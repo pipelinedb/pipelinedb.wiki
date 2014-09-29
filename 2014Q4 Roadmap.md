@@ -136,11 +136,21 @@ Windowed queries allows users to have always up-to-date answers to questions suc
 
 Answering such questions with batch queries requires storing highly granular data in the database and then querying it, which is slow, inefficient, and accumulates stale data over time. With continuous queries, the only information that needs to be stored in the database is the information that is directly relevant to the window in question, because it can be incrementally updated as new data flows in and out of the window.
 
+#### Arrival ordering
+
+One important design consideration is that we will use **arrival** timestamps of events to determine which windows they fall within. Using user-supplied timestamps introduces far too much complexity and opportunities for confusion and unexpected behavior.
+
 #### Generic windowing infrastructure
 
 The windowing infrastructure's most fundamental responsibility is to provide the following high-level interface:
 
-    update_result(state, current_result, current_time)
+    update_result(query_state, query_result, current_time)
+
+This windowed query result update will probably need to happen in potentially three ways:
+
+* On each continuous query execution
+* In a background task
+* At query result read time
 
 #### Functional coverage (phase 1)
 
