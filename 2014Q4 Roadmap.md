@@ -154,4 +154,16 @@ This windowed query result update will probably need to happen in potentially th
 
 #### Functional coverage (phase 1)
 
-#### Deliverables
+The following window-specific functions will need to be adapted to work continuously:
+
+* `row_number`
+* `rank`
+* `dense_rank`
+* `percent_rank`
+* `cume_dist`
+* `ntile`
+* `lag`
+* `lead`
+* `first_value`
+* `last_value`
+* `nth_value`
