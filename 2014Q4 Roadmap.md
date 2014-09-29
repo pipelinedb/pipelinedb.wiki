@@ -69,46 +69,50 @@ The functions that potentially need to be adapted to work in a continuous, incre
 
 The functions that must be adapted to work with the CQ engine are:
 
-* `array_agg`
-* `avg`
-* `bit_and`
-* `bit_or`
-* `bool_and`
-* `bool_or`
-* `corr`
-* `count`
-* `covar_pop`
-* `covar_samp`
-* `cume_dist`
-* `dense_rank`
-* `every`
-* `json_agg`
-* `json_object_agg`
-* `max`
-* `min`
-* `mode`
-* `percent_rank`
-* `percentile_cont`
-* `percentile_disc`
-* `rank`
-* `regr_avgx`
-* `regr_avgy`
-* `regr_count`
-* `regr_intercept`
-* `regr_r2`
-* `regr_slope`
-* `regr_sxx`
-* `regr_sxy`
-* `regr_syy`
-* `stddev`
-* `stddev_pop`
-* `stddev_samp`
-* `string_agg`
-* `sum`
-* `var_pop`
-* `var_samp`
-* `variance`
-* `xmlagg`
+* **Simple group**
+ * `avg`
+ * `array_agg`
+ * `bit_and`
+ * `bit_or`
+ * `bool_and`
+ * `bool_or`
+ * `count`
+ * `every`
+ * `json_agg`
+ * `json_object_agg`
+ * `max`
+ * `min`
+ * `sum`
+ * `xmlagg`
+
+* **Statistics group**
+ * `corr`
+ * `covar_pop`
+ * `covar_samp`
+ * `regr_avgx`
+ * `regr_avgy`
+ * `regr_count`
+ * `regr_intercept`
+ * `regr_r2`
+ * `regr_slope`
+ * `regr_sxx`
+ * `regr_sxy`
+ * `regr_syy`
+ * `stddev`
+ * `stddev_pop`
+ * `stddev_samp`
+ * `string_agg`
+ * `var_pop`
+ * `var_samp`
+ * `variance`
+
+* **Window group**
+ * `cume_dist`
+ * `dense_rank`
+ * `percent_rank`
+ * `percentile_cont`
+ * `percentile_disc`
+ * `rank`
 
 #### Deliverables
 
