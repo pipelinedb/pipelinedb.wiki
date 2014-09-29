@@ -156,14 +156,14 @@ This windowed query result update will probably need to happen in potentially th
 
 The following window-specific functions will need to be adapted to work continuously:
 
-* `row_number`
-* `rank`
-* `dense_rank`
-* `percent_rank`
 * `cume_dist`
-* `ntile`
-* `lag`
-* `lead`
+* `dense_rank`
 * `first_value`
+* `lag`
 * `last_value`
+* `lead`
 * `nth_value`
+* `ntile`
+* `percent_rank`
+* `rank`
+* `row_number`
