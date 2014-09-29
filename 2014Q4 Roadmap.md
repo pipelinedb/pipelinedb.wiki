@@ -124,6 +124,6 @@ The functions that must be adapted to work with the CQ engine are:
 
 ***
 
-## Push
+## Streaming JOINs
 
 ***
