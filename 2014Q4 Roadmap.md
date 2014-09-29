@@ -207,3 +207,10 @@ The following functions will need to be adapted to work with continuous windows:
  * `percentile_disc`
  * `rank`
  * `row_number`
+
+#### Deliverables
+
+* Passing tests that verify read-time invalidation of windowed CQ data
+* Passing tests for running windowed CQs involving every node type listed in this section
+* Passing tests for running windowed CQs involving all functions listed above
+* Passing tests that verify windowed CQs run successfully without failures over extended periods of time
