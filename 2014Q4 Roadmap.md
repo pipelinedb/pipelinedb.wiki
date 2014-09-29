@@ -138,6 +138,10 @@ Answering such questions with batch queries requires storing highly granular dat
 
 #### Generic windowing infrastructure
 
+The windowing infrastructure's most fundamental responsibility is to provide the following high-level interface:
+
+    update_result(state, current_result, current_time)
+
 #### Functional coverage (phase 1)
 
 #### Deliverables
