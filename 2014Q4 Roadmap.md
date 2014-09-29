@@ -24,14 +24,6 @@ Full transactionality adds too much unnecessary complexity to what no one is exp
 
 Each of these occurrences effectively results in the loss of `n` events.
 
-####Streaming JOINs
-
-Streaming joins are logically equivalent to joining infinitely large tables, so not surprisingly they can become incredibly complex and are an active area of research. Based on our extensive conversations with companies, streaming joins aren't as important as things like continuous windowing and aggregation, so we're not going to spend time on them for the alpha. 
-
-Additionally, in order to make streaming joins feasible we will need to impose certain constraints such as temporal restrictions and other optimizations. Understanding how companies are using PipelineDB and what they need or don't need will help us implement streaming joins in a way that makes sense.
-
-**Note:** streaming joins are a higher priority than transactionality, so if we have the time we may ship very minimal join support in the alpha.
-
 ***
 
 ## Core
