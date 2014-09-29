@@ -124,3 +124,14 @@ The functions that must be adapted to work with the CQ engine are:
 ***
 
 ## Windowing
+
+Continuous queries over sliding time windows are a highly attractive capability of a streaming system, which is why they are a critical area of focus for our alpha release. Furthermore, sliding window queries probably make the most sense in the context of a continuous query engine. As data is constantly flowing through continuous queries, the engine has the opportunity to remove data from the window as soon as it falls outside of it, without having to rerun an entire query.
+
+Windowed queries allows users to have always up-to-date answers to questions such as:
+
+* "How many errors have occurred in the last 10 seconds?"
+* "How many impressions were served on this url in the last 24 hours?"
+* "What is the 99th percentile request latency over the last 5, 20, and 60 minutes?"
+* "What is the CPU load of each of my servers over the last 5, 10, and 15 minutes?"
+
+Answering such questions with batch queries requires storing highly granular data in the database and then querying it, which is slow, inefficient, and acuumulates stale data over time. With continuous queries, the only information that needs to be stored in the database is the information that is directly relevant to the window in question, because it can be incrementally updated as new data flows in and out of the window.
