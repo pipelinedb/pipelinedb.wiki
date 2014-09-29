@@ -154,7 +154,7 @@ This windowed query result update will probably need to happen in potentially th
 
 #### Functional coverage (phase 1)
 
-The following functions will need to be adapted to work continuously:
+The following functions will need to be adapted to work with continuous windows:
 
 * **Simple group**
  * `avg`
