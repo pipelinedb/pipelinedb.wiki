@@ -49,7 +49,6 @@ A number of query nodes must be adapted for repeated execution by the continuous
 * `nodeMaterial.c`
 * `nodeSetOp.c`
 * `nodeSort.c`
-* `nodeStreamscan.c`
 * `nodeSubplan.c`
 * `nodeSubqueryscan.c`
 * `nodeTuplestoreScan.c`
