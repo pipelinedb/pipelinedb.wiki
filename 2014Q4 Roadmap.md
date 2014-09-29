@@ -134,4 +134,4 @@ Windowed queries allows users to have always up-to-date answers to questions suc
 * "What is the 99th percentile request latency over the last 5, 20, and 60 minutes?"
 * "What is the CPU load of each of my servers over the last 5, 10, and 15 minutes?"
 
-Answering such questions with batch queries requires storing highly granular data in the database and then querying it, which is slow, inefficient, and acuumulates stale data over time. With continuous queries, the only information that needs to be stored in the database is the information that is directly relevant to the window in question, because it can be incrementally updated as new data flows in and out of the window.
+Answering such questions with batch queries requires storing highly granular data in the database and then querying it, which is slow, inefficient, and accumulates stale data over time. With continuous queries, the only information that needs to be stored in the database is the information that is directly relevant to the window in question, because it can be incrementally updated as new data flows in and out of the window.
