@@ -156,14 +156,54 @@ This windowed query result update will probably need to happen in potentially th
 
 The following window-specific functions will need to be adapted to work continuously:
 
-* `cume_dist`
-* `dense_rank`
-* `first_value`
-* `lag`
-* `last_value`
-* `lead`
-* `nth_value`
-* `ntile`
-* `percent_rank`
-* `rank`
-* `row_number`
+* **Simple group**
+ * `avg`
+ * `array_agg`
+ * `bit_and`
+ * `bit_or`
+ * `bool_and`
+ * `bool_or`
+ * `count`
+ * `every`
+ * `json_agg`
+ * `json_object_agg`
+ * `max`
+ * `min`
+ * `sum`
+ * `xmlagg`
+
+* **Statistics group**
+ * `corr`
+ * `covar_pop`
+ * `covar_samp`
+ * `regr_avgx`
+ * `regr_avgy`
+ * `regr_count`
+ * `regr_intercept`
+ * `regr_r2`
+ * `regr_slope`
+ * `regr_sxx`
+ * `regr_sxy`
+ * `regr_syy`
+ * `stddev`
+ * `stddev_pop`
+ * `stddev_samp`
+ * `string_agg`
+ * `var_pop`
+ * `var_samp`
+ * `variance`
+
+* **Window group**
+ * `cume_dist`
+ * `dense_rank`
+ * `first_value`
+ * `lag`
+ * `last_value`
+ * `lead`
+ * `nth_value`
+ * `ntile`
+ * `percent_rank`
+ * `percentile_cont`
+ * `percentile_disc`
+ * `rank`
+ * `row_number`
