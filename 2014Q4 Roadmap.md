@@ -218,3 +218,17 @@ The following functions will need to be adapted to work with continuous windows:
 ***
 
 ## Streaming JOINs
+
+Joins are an integral component of any SQL datastore, so we are going to make sure we ship the alpha with reasonable streaming join support. However, we don't get streaming joins for free just because PostgreSQL has full-featured table joins: joins involving streams are fundamentally different from table-table joins. In the worst case, joining two streams together is logically equivalent to joining two infinitely large tables, which is clearly nontrivial.
+
+#### Stream-stream joins
+
+#### Stream-table joins
+
+#### Constraints
+
+#### Deliverables
+* Explicit enumeration of all constraints we impose on stream-stream and stream-table joins
+* Tests verifying that stream-stream joins work with reasonable performance
+* Tests verifying that stream-table joins work with reasonable performance
+* Tests verifying that stream-stream and stream-table joins perform as close to constant as possible over long periods of time
