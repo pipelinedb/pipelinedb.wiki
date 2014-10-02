@@ -266,7 +266,7 @@ GROUP BY hour
 
 #### Constraints
 
-We'll likely need to enforce, or at least strongly encourage, certain constraints to make streaming joins feasible. In particular, stream-stream joins approach impossible if there is no temporal component to the join query. For example, in the above example that joins impressions on checkout page visits, what if the check out happened 1 day after the impression, or 1 year? The data we need from the original impression would need to be kept for the entire period of time leading up to the check out. With thousands or millions of users, it's easy to see how this intermediate state required for stream-stream joins could become inhibiting in its sheer size, not to mention the cost of sifting through it. 
+We'll likely need to enforce, or at least strongly encourage, certain constraints to make streaming joins feasible. In particular, stream-stream joins approach impossible if there is no temporal component to the join query. For example, in the above query that joins impressions on checkout page visits, what if the check out happened 1 day after the impression, or 1 year? The data we need from the original impression would need to be kept for the entire period of time leading up to the check out. With thousands or millions of users, it's easy to see how this intermediate state required for stream-stream joins could become inhibiting in its sheer size, not to mention the cost of sifting through it. 
 
 We will thus need to identify the constraints to enforce and warnings to communicate to users in order to make it difficult for them to get themselves into trouble.
 
