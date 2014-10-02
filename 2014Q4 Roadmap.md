@@ -223,7 +223,9 @@ Joins are an integral component of any SQL datastore, so we are going to make su
 
 #### Stream-stream joins
 
-Look at which impressions caused a user to click
+Stream-stream joins involving joining multiple streams together based on some criteria. This can be extremely complex to implement in a real time fashion, but it becomes powerfully simple with SQL. For example,
+
+Go back in time to look at which impressions caused a user to click:
 ```
 SELECT impressions.user::char(32) AS user, 
 impressions.ts::timestamp as imp_time, 
