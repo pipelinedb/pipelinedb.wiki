@@ -235,7 +235,8 @@ impressions JOIN clicks ON impressions.user = clicks.user;
 SELECT impressions.user::char(32), pageviews.url::text 
 FROM impressions JOIN pageviews 
 ON impressions.user = pageviews.user 
-WHERE pageviews.url LIKE '%checkout%' AND impressions.ts::timestamp < pageviews.ts::timestamp
+WHERE pageviews.url LIKE '%checkout%' 
+AND impressions.ts::timestamp < pageviews.ts::timestamp
 ```
 #### Stream-table joins
 
