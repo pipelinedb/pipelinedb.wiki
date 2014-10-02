@@ -247,11 +247,11 @@ Stream-table joins involve joining stream data on traditional table data. These 
 
 For each day, count number of users who take some action within 5 minutes of signing up:
 ```
-SELECT date_trunc('day', clock_time()) AS day, COUNT(*)
+SELECT date_trunc('day', clock_timestamp()) AS day, COUNT(*)
 FROM activitystream JOIN userdata 
 ON activitystream.id::integer = userdata.id;
 WHERE activitystream.action = 'some_action'
-AND userdata.created_at >= clock_time() - interval '5 minute'
+AND userdata.created_at >= clock_timestamp() - interval '5 minute'
 GROUP BY day;
 ```
 #### Constraints
