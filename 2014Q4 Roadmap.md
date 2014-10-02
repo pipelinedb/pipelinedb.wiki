@@ -262,7 +262,7 @@ SELECT date_trunc('hour', clock_timestamp()) AS hour, COUNT(*)
 FROM loginstream JOIN blacklist ON
 loginstream::ip = blacklist::ip
 GROUP BY hour
-``
+```
 
 #### Constraints
 
