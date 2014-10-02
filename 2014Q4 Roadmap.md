@@ -254,7 +254,7 @@ WHERE activitystream.action = 'some_action'
 AND userdata.created_at >= clock_timestamp() - interval '5 minute'
 GROUP BY day;
 ```
-```
+
 #### Constraints
 
 #### Deliverables
