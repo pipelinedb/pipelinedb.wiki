@@ -255,6 +255,15 @@ AND userdata.created_at >= clock_timestamp() - interval '5 minute'
 GROUP BY day;
 ```
 
+Count the number of login attempts from a dynamically changing blacklist:
+
+```
+SELECT date_trunc('hour', clock_timestamp()) AS hour, COUNT(*)
+FROM loginstream JOIN blacklist ON
+loginstream::ip = blacklist::ip
+GROUP BY hour
+``
+
 #### Constraints
 
 #### Deliverables
