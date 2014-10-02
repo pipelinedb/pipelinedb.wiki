@@ -225,11 +225,17 @@ Joins are an integral component of any SQL datastore, so we are going to make su
 
 ```
 -- Look at which impressions caused a user to click
-SELECT impressions.user::char(32), impressions.ts::timestamp as imp_time, clicks.ts::timestamp as click_time FROM impressions JOIN clicks ON impressions.user = clicks.user;
+SELECT impressions.user::char(32) AS user, 
+impressions.ts::timestamp as imp_time, 
+clicks.ts::timestamp as click_time FROM 
+impressions JOIN clicks ON impressions.user = clicks.user;
 ```
 ```
 -- Figure out if one of our impressions caused someone to visit a checkout page, e.g. buy something
-SELECT impressions.user::char(32), pageviews.url::text FROM impressions JOIN pageviews ON impressions.user = pageviews.user WHERE pageviews.url LIKE '%checkout%' AND impressions.ts::timestamp < pageviews.ts::timestamp
+SELECT impressions.user::char(32), pageviews.url::text 
+FROM impressions JOIN pageviews 
+ON impressions.user = pageviews.user 
+WHERE pageviews.url LIKE '%checkout%' AND impressions.ts::timestamp < pageviews.ts::timestamp
 ```
 #### Stream-table joins
 
