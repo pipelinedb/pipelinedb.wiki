@@ -231,12 +231,12 @@ clicks.ts::timestamp as click_time FROM
 impressions JOIN clicks ON impressions.user = clicks.user;
 ```
 ```
--- Figure out if one of our impressions caused someone to visit a checkout page, e.g. buy something
+-- Figure out if one of our impressions caused someone to 
+-- visit a checkout page, e.g. buy something
 SELECT impressions.user::char(32), pageviews.url::text 
 FROM impressions JOIN pageviews 
 ON impressions.user = pageviews.user 
-WHERE pageviews.url LIKE '%checkout%' 
-AND impressions.ts::timestamp < pageviews.ts::timestamp
+WHERE pageviews.url LIKE '%checkout%' AND impressions.ts::timestamp < pageviews.ts::timestamp
 ```
 #### Stream-table joins
 
