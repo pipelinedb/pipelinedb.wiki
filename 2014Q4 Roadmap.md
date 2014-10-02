@@ -245,7 +245,7 @@ These types of joins will probably involving designing some sort of efficient "j
 
 Stream-table joins involve joining stream data on traditional table data. These types of joins will likely end up being more useful than stream-stream joins, and also less complex to implement. Stream table joins effectively allow users to keep streaming event sizes to a minmum by augmenting high-velocity event data with slow-changing table data.
 
-For each day, count number of users who take some action within 5 minutes of signing up
+For each day, count number of users who take some action within 5 minutes of signing up:
 ```
 SELECT date_trunc('day', clock_time()), COUNT(*)
 FROM activitystream JOIN userdata 
