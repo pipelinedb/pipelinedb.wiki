@@ -223,16 +223,15 @@ Joins are an integral component of any SQL datastore, so we are going to make su
 
 #### Stream-stream joins
 
+Look at which impressions caused a user to click
 ```
--- Look at which impressions caused a user to click
 SELECT impressions.user::char(32) AS user, 
 impressions.ts::timestamp as imp_time, 
-clicks.ts::timestamp as click_time FROM 
+clicks.ts::timestamp as click_time, clicks.url::text FROM 
 impressions JOIN clicks ON impressions.user = clicks.user;
 ```
+Figure out if one of our impressions caused someone to visit a checkout page, e.g. buy something:
 ```
--- Figure out if one of our impressions caused someone to 
--- visit a checkout page, e.g. buy something
 SELECT impressions.user::char(32), pageviews.url::text 
 FROM impressions JOIN pageviews 
 ON impressions.user = pageviews.user 
