@@ -238,8 +238,14 @@ ON impressions.user = pageviews.user
 WHERE pageviews.url LIKE '%checkout%' 
 AND impressions.ts::timestamp < pageviews.ts::timestamp
 ```
+
+These types of joins will probably involving designing some sort of efficient "join store" that premptively stores the minimal amount of information that later events may possible need to join on.
+
 #### Stream-table joins
 
+Stream-table joins involve joining stream data on traditional table data. These types of joins will likely end up being more useful than stream-stream joins, and also less complex to implement. Stream table joins effectively allow users to keep streaming event sizes to a minmum by augmenting high-velocity event data with slow-changing table data. For example,
+
+    SELECT userdata.profile::json FROM activitystream JOIN userdata ON activitystream.id::integer = userdata.id;
 #### Constraints
 
 #### Deliverables
