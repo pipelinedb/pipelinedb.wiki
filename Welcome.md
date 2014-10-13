@@ -31,6 +31,7 @@ Another major simplification to stream processing provided by PipelineDB is that
 Below you'll find selected readings that will give you a good primer for understanding and working with the PipelineDB architecture and code base.
 
 #### Practical
+* [[Following a SELECT Statement Through Postgres Internals||http://patshaughnessy.net/2014/10/13/following-a-select-statement-through-postgres-internals]] - A tour along Postgres' internal code path for a `SELECT` statement.
 * [[Introduction to Hacking PostgreSQL|http://www.neilconway.org/talks/hacking/hack_slides.pdf]] - Practical guide to working in the PostgreSQL code base. Since PipelineDB is based off of Postgres, this is obviously useful.
 
 * [[PostgreSQL style guide|http://www.postgresql.org/docs/current/static/source.html]] - PostgreSQL has a reasonable and pragmatic style guide, and we try to adhere to it as much as possible. 
