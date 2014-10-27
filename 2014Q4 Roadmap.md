@@ -43,17 +43,16 @@ A number of query nodes must be adapted for repeated execution by the continuous
 
 * `nodeAgg.c`
   * We must take into consideration all forms of [[aggregation syntax|http://www.postgresql.org/docs/9.1/static/sql-expressions.html#SYNTAX-AGGREGATES]] that make sense for CQs
-* `nodeAppend.c`
-* `nodeGroup.c`
+* `nodeWindowAgg.c`
 * `nodeLimit.c`
-* `nodeMaterial.c`
-* `nodeSetOp.c`
 * `nodeSort.c`
 * `nodeSubplan.c`
 * `nodeSubqueryscan.c`
-* `nodeTuplestoreScan.c`
+* `nodeSetOp.c`
 * `nodeUnique.c`
-* `nodeWindowAgg.c`
+* `nodeAppend.c`
+* `nodeGroup.c`
+* `nodeMaterial.c`
 
 The nodes that have been excluded from this list are mainly join and index scan nodes, which aren't relevant to the alpha. There are a few query nodes that will likely be useful in the future but aren't a high priority right now:
 
