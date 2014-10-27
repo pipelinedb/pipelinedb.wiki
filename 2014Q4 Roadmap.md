@@ -47,9 +47,9 @@ A number of query nodes must be adapted for repeated execution by the continuous
 * `nodeLimit.c`
 * `nodeSort.c`
 * `nodeSubplan.c`
-* `nodeSubqueryscan.c`
 * `nodeSetOp.c`
 * `nodeUnique.c`
+* `nodeSubqueryscan.c`
 * `nodeAppend.c`
 * `nodeGroup.c`
 * `nodeMaterial.c`
