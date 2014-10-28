@@ -113,14 +113,14 @@ The functions that must be adapted to work with the CQ engine are:
  * `rank`
 
 * **Geospatial group**
- * ST_Accum
- * ST_Collect
- * ST_Extent
- * ST_Extent3D
- * ST_MakeLine
- * ST_MemUnion
- * ST_Polygonize
- * ST_Union
+ * `ST_Accum`
+ * `ST_Collect`
+ * `ST_Extent`
+ * `ST_Extent3D`
+ * `ST_MakeLine`
+ * `ST_MemUnion`
+ * `ST_Polygonize`
+ * `ST_Union`
 
 #### Deliverables
 
