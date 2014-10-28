@@ -112,6 +112,16 @@ The functions that must be adapted to work with the CQ engine are:
  * `percentile_disc`
  * `rank`
 
+* **Geospatial group**
+ * ST_Accum
+ * ST_Collect
+ * ST_Extent
+ * ST_Extent3D
+ * ST_MakeLine
+ * ST_MemUnion
+ * ST_Polygonize
+ * ST_Union
+
 #### Deliverables
 
 * Passing tests that verify the analyzer and planner properly infer types from nonexistent streams
