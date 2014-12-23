@@ -28,7 +28,7 @@ Each of these occurrences effectively results in the loss of `n` events.
 
 ## Core
 
-#### Analyzer/planner
+#### ~~Analyzer/planner~~
 
 The analyzer and planner must be adapted to work with relations that don't exist. Currently they both rely heavily on the catalog to generate their output, but CQs may be run on streams that don't exist in the catalog:
 
