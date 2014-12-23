@@ -109,7 +109,7 @@ The functions that must be adapted to work with the CQ engine are:
  * ~~`dense_rank`~~
  * ~~`percent_rank`~~
  * `percentile_cont`
- * `percentile_disc`
+ * ~~`percentile_disc`~~
  * ~~`rank`~~
 
 * **Geospatial group**
