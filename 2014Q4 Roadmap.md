@@ -105,12 +105,12 @@ The functions that must be adapted to work with the CQ engine are:
  * ~~`variance`~~
 
 * **Window group**
- * `cume_dist`
- * `dense_rank`
- * `percent_rank`
+ * ~~`cume_dist`~~
+ * ~~`dense_rank`~~
+ * ~~`percent_rank`~~
  * `percentile_cont`
  * `percentile_disc`
- * `rank`
+ * ~~`rank`~~
 
 * **Geospatial group**
  * `ST_Accum`
@@ -179,7 +179,6 @@ The following functions will need to be adapted to work with continuous windows:
  * `max`
  * `min`
  * `sum`
- * `xmlagg`
 
 * **Statistics group**
  * `corr`
@@ -282,7 +281,7 @@ We'll likely need to enforce, or at least strongly encourage, certain constraint
 We will thus need to identify the constraints to enforce and warnings to communicate to users in order to make it difficult for them to get themselves into trouble.
 
 #### Deliverables
-* Explicit enumeration of all constraints we impose on stream-stream and stream-table joins
+* ~~Explicit enumeration of all constraints we impose on stream-stream and stream-table joins~~
 * Tests verifying that stream-stream joins work with reasonable performance
-* Tests verifying that stream-table joins work with reasonable performance
-* Tests verifying that stream-stream and stream-table joins perform as close to constant as possible over long periods of time
+* ~~Tests verifying that stream-table joins work with reasonable performance~~
+* ~~Tests verifying that stream-stream and stream-table joins perform as close to constant as possible over long periods of time~~
