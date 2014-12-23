@@ -166,40 +166,40 @@ This windowed query result update will probably need to happen in potentially th
 The following functions will need to be adapted to work with continuous windows:
 
 * **Simple group**
- * `avg`
- * `array_agg`
- * `bit_and`
- * `bit_or`
- * `bool_and`
- * `bool_or`
- * `count`
- * `every`
- * `json_agg`
- * `json_object_agg`
- * `max`
- * `min`
- * `sum`
+ * ~~`avg`~~
+ * ~~`array_agg`~~
+ * ~~`bit_and`~~
+ * ~~`bit_or`~~
+ * ~~`bool_and`~~
+ * ~~`bool_or`~~
+ * ~~`count`~~
+ * ~~`every`~~
+ * ~~`json_agg`~~
+ * ~~`json_object_agg`~~
+ * ~~`max`~~
+ * ~~`min`~~
+ * ~~`sum`~~
 
 * **Statistics group**
- * `corr`
- * `covar_pop`
- * `covar_samp`
- * `regr_avgx`
- * `regr_avgy`
- * `regr_count`
- * `regr_intercept`
- * `regr_r2`
- * `regr_slope`
- * `regr_sxx`
- * `regr_sxy`
- * `regr_syy`
- * `stddev`
- * `stddev_pop`
- * `stddev_samp`
- * `string_agg`
- * `var_pop`
- * `var_samp`
- * `variance`
+ * ~~`corr`~~
+ * ~~`covar_pop`~~
+ * ~~`covar_samp`~~
+ * ~~`regr_avgx`~~
+ * ~~`regr_avgy`~~
+ * ~~`regr_count`~~
+ * ~~`regr_intercept`~~
+ * ~~`regr_r2`~~
+ * ~~`regr_slope`~~
+ * ~~`regr_sxx`~~
+ * ~~`regr_sxy`~~
+ * ~~`regr_syy`~~
+ * ~~`stddev`~~
+ * ~~`stddev_pop`~~
+ * ~~`stddev_samp`~~
+ * ~~`string_agg`~~
+ * ~~`var_pop`~~
+ * ~~`var_samp`~~
+ * ~~`variance`~~
 
 * **Window group**
  * `cume_dist`
@@ -218,7 +218,7 @@ The following functions will need to be adapted to work with continuous windows:
 
 #### Deliverables
 
-* Passing tests that verify read-time invalidation of windowed CQ data
+* ~~Passing tests that verify read-time invalidation of windowed CQ data~~
 * Passing tests for running windowed CQs involving every node type listed in this section
 * Passing tests for running windowed CQs involving all functions listed above
 * Passing tests that verify windowed CQs run successfully without failures over extended periods of time
