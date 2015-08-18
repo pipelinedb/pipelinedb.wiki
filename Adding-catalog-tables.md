@@ -3,3 +3,4 @@
 3. Declare any indexes on the catalog table in `src/include/catalog/indexing.h`.
 4. Once the schema is finalized, change `CATALOG_VERSION_NO` in `src/include/catalog/catversion.h` to reflect the current version of the schema.
 4. `make clean; make; make install; make bootstrap`.
+5. Make sure to update `CATALOG_VERSION_NO` (in `src/include/catalog/catversion.h`) whenever you add or update a catalog table.
