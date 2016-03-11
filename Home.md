@@ -1,3 +1,1 @@
-[[Lifecycle of a query|Lifecycle of a query]]
-
-[[Engineering workflow|Engineering workflow]]
+Welcome to the PipelineDB wiki!
