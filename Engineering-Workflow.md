@@ -3,7 +3,6 @@
 This document describes the PipelineDB engineering workflow, and the tools we use within it. At a high level,
 
 * We use GitHub Issues for all ticketing
-* We organize everything into two-week sprints so that each engineer has a clear, high-resolution understanding of their goals and deliverables
 * The `master` branch is always stable and progresses towards each major release
 * All new code is submitted via pull requests for review
 * All branches our automatically tested by CircleCI
@@ -12,15 +11,15 @@ This document describes the PipelineDB engineering workflow, and the tools we us
 
 * **Team communication** - [[Slack|https://pipelinedb.slack.com]]. In addition to team chat, most of our other development workflow tools integrate with Slack, so it's a good place to get a consolidated overview of what's going on right now.
 
-* **Ticketing** - [[GitHub Issues|https://github.com/pipelinedb/pipelinedb/issues]]. We also use [[HuBoard|https://huboard.com/pipelinedb/pipelinedb]] for organizing and prioritizing our sprints. Information about new tickets, discussions about tickets, and pull requests is pushed from GitHub to Slack.
+* **Ticketing** - [[GitHub Issues|https://github.com/pipelinedb/pipelinedb/issues]] with appropriate labels attached.
 
 * **Continuous Integration** - [[CircleCI|https://circleci.com/gh/pipelinedb/pipelinedb]] automatically runs our test suite on every commit to every remote branch. Test results are pushed to Slack.
 
-* **Code review** - [[GitHub pull requests|https://github.com/pipelinedb/pipelinedb/pulls]]. All code is reviewed here before being merged into `master`.
+* **Code Review** - [[GitHub pull requests|https://github.com/pipelinedb/pipelinedb/pulls]]. All code is reviewed here before being merged into `master`.
 
 ### Sprints
 
-All of our work is organized into two-week sprints. This helps us stay focused as well as keep track of our progress. A [[GitHub milestone|https://github.com/pipelinedb/pipelinedb/milestones]] is created for each sprint. A GitHub milestone is just a group of GitHub tickets. In HuBoard, you can move the tickets that represent your sprint's work into the "sprint" column and prioritize them. Stuff you're actively working on during the sprint can be put into the "active" column.
+All of our work is organized into [[GitHub milestones|https://github.com/pipelinedb/pipelinedb/milestones]]. This helps us stay focused as well as keep track of our progress. Usually each milestone represents a version release.
 
 ### Branching
 
