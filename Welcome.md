@@ -13,7 +13,6 @@ And more generally, infrastructure to us is the most interesting type of softwar
 ### Why now? 
 
 At some point, a certain volume and velocity of data reaches an inflection point at which it becomes prohibitively expensive to store everything statically before analyzing it in a reasonable amount of time. Processing data as it's produced can often be a dramatically cheaper alternative in terms of latency and hardware. As data volume and velocity have been steadily increasing across a variety of industries, a growing number of organizations are reaching this inflection point and are investing in stream-processing infrastructure as a result. Smaller companies without gigantic datasets are also beginning to favor stream-processing infrastructure as tools developed by and for larger organizations become more available.
-![](http://www.pipelinedb.com/static/images/traction.png)
 
 Indeed, we are at a unique point in the Information Age at which the default method of understanding digital information is transitioning away from the historically predominant batch and static model to a realtime and continuous model. The first phase of modern data technology innovation was fueled by companies realizing what they could do with enormous amounts of data, giving birth to technologies like Hadoop and companies such as HortonWorks and Cloudera. Now, organizations are realizing what they can do with data in real time, which has spawned the second phase of innovation in data that we are currently in.
 
